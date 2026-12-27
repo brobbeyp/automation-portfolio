@@ -1,0 +1,56 @@
+# What you are looking for. Copy this file to profile.toml and edit the copy.
+# The values here are only samples. Words match whole words, in any case:
+# "lead" does not match "Leadership".
+
+[title]
+# A title needs at least one of these, so the list cannot be empty. Whole words
+# also means that "engineer" does not match "Engineering" or "Engineers": add
+# each form you want.
+include = [
+    "engineer", "engineers", "engineering",
+    "developer", "developers",
+    "programmer", "programmers",
+    "analyst", "analysts",
+]
+# ...and none of these.
+exclude = ["senior", "sr", "staff", "principal", "lead", "manager", "director", "head", "iii", "iv"]
+
+[labels]
+# Optional. Your own names for kinds of jobs, chosen by words in the title. A job
+# can have several. Labels only describe: they never accept or reject a job.
+"Software" = ["software engineer", "developer", "programmer"]
+"Data" = ["data engineer", "data analyst"]
+
+[location]
+# US remote jobs are always accepted. Onsite and hybrid jobs in these areas
+# go to REVIEW; other onsite and hybrid jobs are rejected.
+review_areas = ["Springfield, IL"]
+
+[pay]
+# Per year. Hourly pay is converted at 2080 hours.
+minimum = 50000
+currency = "USD"
+
+[experience]
+max_years = 3
+
+[languages]
+# A title that asks only for a language in `other` is rejected.
+known = ["Python", "SQL"]
+other = ["Java", "JavaScript", "TypeScript", "C", "C++", "C#", "Go", "Rust", "Ruby", "Scala", "Kotlin", "Swift", "PHP"]
+
+[dealbreakers]
+# These send a job to REVIEW with a quote. An exception cancels the phrase inside it.
+phrases = ["on-call", "security clearance"]
+exceptions = ["no on-call", "no security clearance"]
+
+[preferred]
+# Higher total = higher in the list.
+python = 3
+sql = 2
+automation = 1
+
+[workday]
+# Workday boards are large, so they are searched with these words.
+# Only these words are sent to a company; nothing else in this file is.
+search = ["python"]

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# Private: a pay floor and a personal company list
+/profile.toml
+/companies.toml
