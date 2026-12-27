@@ -18,6 +18,28 @@ The project includes input validation, error handling, response parsing, and tes
 
 [Explore the code and setup guide →](projects/ticket-review-workflow/README.md)
 
+### Job Finder
+**Python · Public APIs · Data Validation · Testing**
+
+A command-line tool that reads employers' own job feeds and sorts openings against a personal profile.
+
+It covers four hiring systems and explains each decision with a quote from the posting. When pay, location, or experience is unclear, it asks for a human review instead of guessing.
+
+I directed AI coding agents to build and check it.
+
+[Explore the project →](projects/job-finder/README.md)
+
+### Page Reader
+**Python · MCP · Web Safety · Testing**
+
+A read-only tool that gives AI agents the text of a public web page.
+
+It follows sites' rules for automated tools, refuses private network addresses, removes hidden text, and marks the rest as data instead of instructions. The guide also explains what those safeguards do not cover.
+
+I directed AI coding agents to build and check it.
+
+[Explore the project →](projects/page-reader/README.md)
+
 ### CookUnity Meal Planner
 **Personalization · Browser Workflows · Feedback**
 
@@ -62,6 +84,6 @@ This public case study describes the architecture with a fictional example. Work
 
 This is a growing portfolio of learning projects and workflow designs developed with AI assistance. I use AI for guided development, review, troubleshooting, and documentation.
 
-The ticket project contains executable Python. The custom skills are written instructions that guide an assistant with compatible tools; they are not standalone applications. Each project has its own limits, and inclusion here does not imply production readiness.
+The ticket project, Job Finder, and Page Reader contain executable Python. AI coding agents wrote the code for Job Finder and Page Reader under my direction. The custom skills are written instructions that guide an assistant with compatible tools; they are not standalone applications. Each project has its own limits, and inclusion here does not imply production readiness.
 
 For setup instructions, start with the [ticket workflow guide](projects/ticket-review-workflow/README.md).

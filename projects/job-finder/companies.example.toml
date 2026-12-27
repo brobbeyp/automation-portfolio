@@ -1,0 +1,35 @@
+# The companies to search. Copy this file to companies.toml and edit the copy.
+#
+# Easiest way to add one:  python -m job_finder companies add <careers URL>
+#
+# name    how you refer to the company (--company NAME)
+# system  greenhouse, ashby, lever or workday
+# slug    the company's name in its job board address (not for workday)
+# host, tenant, site   the same for workday:
+#         https://<host>/<site>, and tenant is the first word of the host
+# tags    optional, your own labels
+# search  optional, workday only: search words, instead of the profile's
+
+[[company]]
+name = "gitlab"
+system = "greenhouse"
+slug = "gitlab"
+tags = ["example"]
+
+[[company]]
+name = "openai"
+system = "ashby"
+slug = "openai"
+
+[[company]]
+name = "palantir"
+system = "lever"
+slug = "palantir"
+
+[[company]]
+name = "nvidia"
+system = "workday"
+host = "nvidia.wd5.myworkdayjobs.com"
+tenant = "nvidia"
+site = "NVIDIAExternalCareerSite"
+search = ["python"]
