@@ -1,0 +1,24 @@
+[project]
+name = "workspace-voice"
+version = "0.1.0"
+description = "Talk to AI coding agents, and hear their replies in a voice you choose"
+authors = [{name = "Peter Brobbey"}]
+license = {file = "LICENSE"}
+readme = "README.md"
+requires-python = ">=3.13"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "sounddevice>=0.5,<1",
+    "websockets>=15,<17",
+    "pywebview>=6.2,<7",
+]
+
+[project.optional-dependencies]
+dev = ["playwright"]
+
+[tool.setuptools]
+py-modules = []
