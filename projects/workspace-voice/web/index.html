@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace Voice</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<p id="gone" class="banner problem" role="alert" hidden></p>
+
+<main id="call" class="view">
+  <header class="top">
+    <h1>Workspace Voice</h1>
+    <button id="open-settings" type="button" disabled>Settings</button>
+  </header>
+
+  <div class="voice-row">
+    <label for="voice">Voice</label>
+    <select id="voice" disabled></select>
+    <button id="refresh" type="button" disabled>Refresh</button>
+  </div>
+  <p id="voice-note" class="note" hidden></p>
+
+  <div class="middle">
+  <div class="alerts">
+    <div id="mic-alert" class="banner problem" role="alert" hidden>
+      <span>Microphone disconnected. Still trying.</span>
+      <button id="mic-alert-reconnect" type="button">Reconnect microphone</button>
+    </div>
+    <p id="speaker-alert" class="banner problem" role="alert" hidden>Speakers disconnected. Still trying.</p>
+    <div id="mic-panel" class="banner" hidden>
+      <p id="mic-problem" hidden></p>
+      <label for="mic-choice">Microphone for this call</label>
+      <div class="row">
+        <select id="mic-choice"></select>
+        <button id="mic-connect" type="button">Connect</button>
+        <button id="mic-cancel" type="button" class="quiet">Cancel</button>
+      </div>
+    </div>
+    <p id="memory-warnings" class="banner warn" hidden></p>
+    <p id="device-notice" class="banner warn" hidden></p>
+    <div id="unsent" class="banner warn" hidden>
+      <p id="unsent-label"></p>
+      <p id="unsent-text" tabindex="0" aria-labelledby="unsent-label"></p>
+    </div>
+  </div>
+
+  <section id="chat" aria-labelledby="chat-title" hidden>
+    <div class="chat-head">
+      <h2 id="chat-title">Conversation</h2>
+      <button id="toggle-chat" type="button" class="quiet">Hide conversation</button>
+      <button id="clear" type="button" class="quiet">Clear</button>
+    </div>
+    <p id="chat-note" class="note warn" hidden></p>
+    <div id="entries" tabindex="0" role="log" aria-live="off" aria-labelledby="chat-title"></div>
+    <p id="empty" class="note" hidden>Nothing has been said yet.</p>
+  </section>
+  </div>
+
+  <section class="dock" aria-label="Call">
+    <div id="state" data-phase="ready">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle class="m-ready" cx="12" cy="12" r="8"/>
+        <circle class="m-connecting m-reconnecting spin" cx="12" cy="12" r="8" stroke-dasharray="9 7"/>
+        <circle class="m-listening solid" cx="12" cy="12" r="9"/>
+        <g class="m-thinking solid"><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="20" cy="12" r="2.6"/></g>
+        <path class="m-speaking" d="M4 9v6M9.300 4v16M14.700 7v10M20 10v4"/>
+        <rect class="m-recording solid" x="5" y="5" width="14" height="14" rx="3"/>
+        <path class="m-sending solid" d="M3 4l19 8-19 8 4-8z"/>
+        <rect class="m-stopping" x="5" y="5" width="14" height="14" rx="2"/>
+        <path class="m-problem" d="M12 2.500L22 20.500H2zM12 9v5M12 17v.500"/>
+      </svg>
+      <span id="state-word">Opening</span>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <button id="main" type="button" class="primary" data-intent="start" disabled>Start call</button>
+    <div class="meter" aria-hidden="true"><div id="meter-level"></div></div>
+    <div class="controls">
+      <button id="interrupt" type="button" disabled>Interrupt</button>
+      <button id="replay" type="button" disabled>Replay</button>
+      <button id="talk" type="button" hidden>Talk to agent</button>
+    </div>
+    <p id="agent" class="note" hidden></p>
+  </section>
+
+  <details id="details">
+    <summary>Details</summary>
+    <dl>
+      <dt>Conversation model</dt><dd id="model"></dd>
+      <dt>Speech model</dt><dd id="speech-model"></dd>
+      <dt>Microphone</dt><dd><span id="mic-name"></span> <span id="mic-status" class="muted"></span></dd>
+      <dt>Speakers</dt><dd><span id="speaker-name"></span> <span id="speaker-status" class="muted"></span></dd>
+      <dt>Last voice heard</dt><dd id="spoken-voice"></dd>
+      <dt>Memory</dt><dd id="memory-changes"></dd>
+    </dl>
+    <div class="row">
+      <button id="open-memory" type="button" disabled>Open memory</button>
+      <button id="reconnect" type="button" disabled>Reconnect microphone</button>
+    </div>
+  </details>
+</main>
+
+<main id="settings" class="view" hidden>
+  <header class="top">
+    <h1 id="settings-title">Settings</h1>
+    <button id="back" type="button">Back</button>
+  </header>
+  <p id="setup-intro" class="note" hidden></p>
+
+  <div class="fields">
+    <section id="keys-section" aria-labelledby="keys-title">
+      <h2 id="keys-title">Keys</h2>
+      <div class="key" data-service="openai">
+        <label for="openai-key">OpenAI key</label>
+        <div class="row">
+          <input id="openai-key" type="password" autocomplete="off" spellcheck="false" maxlength="1000">
+          <button type="button" class="reveal" aria-pressed="false" aria-label="Show the typed OpenAI key">Show</button>
+          <button type="button" class="test" aria-label="Test the OpenAI key">Test</button>
+        </div>
+        <p class="note source"></p>
+        <div class="row">
+          <button type="button" class="quiet remove">Remove saved key</button>
+          <span class="note warn removal" hidden>The saved key will be removed when you save.</span>
+        </div>
+        <p class="note result" role="status"></p>
+      </div>
+      <div class="key" data-service="eleven">
+        <label for="eleven-key">ElevenLabs key</label>
+        <div class="row">
+          <input id="eleven-key" type="password" autocomplete="off" spellcheck="false" maxlength="1000">
+          <button type="button" class="reveal" aria-pressed="false" aria-label="Show the typed ElevenLabs key">Show</button>
+          <button type="button" class="test" aria-label="Test the ElevenLabs key">Test</button>
+        </div>
+        <p class="note source"></p>
+        <div class="row">
+          <button type="button" class="quiet remove">Remove saved key</button>
+          <span class="note warn removal" hidden>The saved key will be removed when you save.</span>
+        </div>
+        <p class="note result" role="status"></p>
+      </div>
+    </section>
+
+    <section id="voice-section" aria-labelledby="voice-title">
+      <h2 id="voice-title">Voice</h2>
+      <div class="row">
+        <select id="settings-voice" aria-labelledby="voice-title"></select>
+        <input id="voice-id" type="text" aria-label="ElevenLabs voice ID" autocomplete="off" spellcheck="false" maxlength="1000" hidden>
+        <button id="preview" type="button">Preview</button>
+      </div>
+      <button id="use-id" type="button" class="quiet" aria-pressed="false">Use a voice ID instead</button>
+      <p id="list-note" class="note" hidden></p>
+      <p id="preview-note" class="note warn" role="status"></p>
+    </section>
+
+    <section id="devices-section" aria-labelledby="devices-title">
+      <h2 id="devices-title">Audio devices</h2>
+      <label for="input">Microphone</label>
+      <select id="input"></select>
+      <label for="output">Speakers</label>
+      <select id="output"></select>
+      <p id="settings-device-notice" class="note warn" hidden></p>
+    </section>
+  </div>
+
+  <footer>
+    <div id="confirm" class="banner warn" role="alertdialog" aria-labelledby="confirm-text" hidden>
+      <p id="confirm-text">You have unsaved changes.</p>
+      <div class="row">
+        <button id="confirm-save" type="button">Save and leave</button>
+        <button id="confirm-discard" type="button">Discard</button>
+        <button id="confirm-keep" type="button">Keep editing</button>
+      </div>
+    </div>
+    <p id="settings-status" class="note" role="status"></p>
+    <div class="row">
+      <button id="save" type="button" class="primary">Save</button>
+      <button id="open-log" type="button" class="quiet">Open diagnostic log</button>
+    </div>
+  </footer>
+</main>
+
+<div id="message" class="banner problem" role="alert" hidden>
+  <span id="message-text"></span>
+  <button id="message-close" type="button">Dismiss</button>
+</div>
+</body>
+</html>

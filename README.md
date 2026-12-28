@@ -18,6 +18,17 @@ The project includes input validation, error handling, response parsing, and tes
 
 [Explore the code and setup guide →](projects/ticket-review-workflow/README.md)
 
+### Workspace Voice
+**Python · Speech APIs · AI Coding Agents · Security · Testing**
+
+A Windows app for planning software by talking to AI coding agents. I click one button, describe what I want, and hear the agent's reply in a voice I designed.
+
+What I say shapes a written plan, and I review that plan before anything is built. Approvals are never given by voice.
+
+I directed AI coding agents to build and check it, and it's still a work in progress.
+
+[Watch the demo and explore the project →](projects/workspace-voice/README.md)
+
 ### Job Finder
 **Python · Public APIs · Data Validation · Testing**
 
@@ -84,6 +95,6 @@ This public case study describes the architecture with a fictional example. Work
 
 This is a growing portfolio of learning projects and workflow designs developed with AI assistance. I use AI for guided development, review, troubleshooting, and documentation.
 
-The ticket project, Job Finder, and Page Reader contain executable Python. AI coding agents wrote the code for Job Finder and Page Reader under my direction. The custom skills are written instructions that guide an assistant with compatible tools; they are not standalone applications. Each project has its own limits, and inclusion here does not imply production readiness.
+The ticket project, Workspace Voice, Job Finder, and Page Reader contain executable Python. AI coding agents wrote the code for Workspace Voice, Job Finder, and Page Reader under my direction. The custom skills are written instructions that guide an assistant with compatible tools; they are not standalone applications. Each project has its own limits, and inclusion here does not imply production readiness.
 
 For setup instructions, start with the [ticket workflow guide](projects/ticket-review-workflow/README.md).

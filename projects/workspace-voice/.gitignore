@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# keys and local settings
+.env
+*.env
+
+# logs and backup copies
+*.log
+*.log.*
+*.bak
+*.backup
+backups/
