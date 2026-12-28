@@ -7,17 +7,6 @@ The common thread is reliability: checking the information going in, making clea
 
 ## What's inside
 
-### Ticket Review Workflow
-**Python · APIs · JSON · Testing · OpenAI**
-
-A learning project that explores how to turn a support incident into a useful recommendation.
-
-The Python code handles two related tasks: converting API data into validated tickets for simple classification, and requesting an AI review of an incident. The review includes a recommendation, a quote from the original message as evidence, and a follow-up question when more information is needed.
-
-The project includes input validation, error handling, response parsing, and tests. It uses fictional incidents and a simplified review policy.
-
-[Explore the code and setup guide →](projects/ticket-review-workflow/README.md)
-
 ### Workspace Voice
 **Python · Speech APIs · AI Coding Agents · Security · Testing**
 
@@ -28,6 +17,17 @@ What I say shapes a written plan, and I review that plan before anything is buil
 I directed AI coding agents to build and check it, and it's still a work in progress.
 
 [Watch the demo and explore the project →](projects/workspace-voice/README.md)
+
+### Ticket Review Workflow
+**Python · APIs · JSON · Testing · OpenAI**
+
+A learning project that explores how to turn a support incident into a useful recommendation.
+
+The Python code handles two related tasks: converting API data into validated tickets for simple classification, and requesting an AI review of an incident. The review includes a recommendation, a quote from the original message as evidence, and a follow-up question when more information is needed.
+
+The project includes input validation, error handling, response parsing, and tests. It uses fictional incidents and a simplified review policy.
+
+[Explore the code and setup guide →](projects/ticket-review-workflow/README.md)
 
 ### Job Finder
 **Python · Public APIs · Data Validation · Testing**
