@@ -2,9 +2,11 @@
 
 I plan software by talking. Workspace Voice lets me click one button, describe what I want to an AI coding agent, and hear its reply in a voice I chose. What I say shapes the written plan, and I review that plan before any build starts.
 
-**[▶ Watch the demo](docs/demo.mp4)** 
+**Demo** (under 3 minutes, uncut). I describe a small feature out loud, the agent asks two questions, and I answer by voice. It writes a plan for me to review before anything is built. Response times are real, and I designed the agent's voice in ElevenLabs.
+
 https://github.com/user-attachments/assets/510e02ec-e778-45c7-ad42-8ac8f6ba28d1
- (under 3 minutes, uncut). I describe a small feature out loud, the agent asks two questions, and I answer by voice. It writes a plan for me to review before anything is built. Response times are real, and I designed the agent's voice in ElevenLabs.
+
+If the player doesn't load, [open the video file](docs/demo.mp4).
 
 ![The Workspace Voice window during a sample conversation with a coding agent](docs/window.png)
 
