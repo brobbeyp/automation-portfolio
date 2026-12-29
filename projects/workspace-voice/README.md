@@ -4,7 +4,7 @@ I plan software by talking. Workspace Voice lets me click one button, describe w
 
 **Demo** (under 3 minutes, uncut). I describe a small feature out loud, the agent asks two questions, and I answer by voice. It writes a plan for me to review before anything is built. Response times are real, and I designed the agent's voice in ElevenLabs.
 
-https://github.com/user-attachments/assets/510e02ec-e778-45c7-ad42-8ac8f6ba28d1
+https://github.com/user-attachments/assets/336ce9e2-b950-473b-9f31-12c49906a7ff
 
 If the player doesn't load, [open the video file](docs/demo.mp4).
 
