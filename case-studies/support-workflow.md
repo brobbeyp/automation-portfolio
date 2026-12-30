@@ -1,18 +1,90 @@
-# Human-reviewed Support Workflow
+# How AI-assisted workflows support Tier 2 product support
 
-Derived from existing ticket-planning, combined planning/drafting, and release-checking instruction skills inspected locally. Raw originals contain organization-specific identifiers and policies and are withheld. This generalized case study is not a runnable replacement or measured outcome report.
+Peter Brobbey · Dec 30, 2026
 
-Support analysts need to reconcile incident reports, engineering work, releases, and deployment evidence before recommending action or writing a customer update.
+## Summary
 
-1. Confirm the operator and available read-only integrations; report missing access.
-2. Read the target incident and perform bounded research on relevant engineering work and related incidents.
-3. Separate observed facts, hypotheses, confidence, and missing information.
-4. Produce a structured brief: environment, versions, evidence, proposed next steps, customer-safe facts, unresolved questions.
-5. Draft only from that brief; keep internal hypotheses and other customers' information out of external replies.
-6. Leave posting and ticket changes to human review. These skills provide plans and drafts rather than changing production systems.
+I have built four AI-assisted workflows that turn recurring Tier 2 support work into repeatable procedures. The AI gathers and organizes the evidence; I review it, decide and act.
 
-A companion release-check design reconciles linked fixes with deployment evidence. A closed engineering issue or planned release is insufficient proof of installation. Partial fixes, conflicting sources, and incompatible release branches require explicit handling. Organization policies must be configured and verified rather than assumed universal.
+| Workflow | When I use it | What I get | Why it matters |
+| --- | --- | --- | --- |
+| [Tier 2 agent helper](../skills/tier2-agent-helper/README.md) | Working a ticket | A ticket plan and drafts in house style | Consistent triage and customer communication |
+| [Release and maintenance checker](../skills/release-and-maintenance-checker/README.md) | Checking my open tickets, including daily | The tickets ready to change status, with evidence | Status reflects what is actually installed |
+| [Monthly meeting prep](../skills/monthly-meeting-prep/README.md) | Before a client meeting | A prep document for that state | I arrive knowing what needs an answer |
+| [State support list update (v2)](../skills/client-support-list-updater/README.md) | Weekly | A refreshed, verified tracking workbook | A current view of the State queue |
 
-Fictional example: SUP-101 reports failed sign-ins in test. A linked fix is closed, but installation evidence is unavailable. The brief marks deployment unverified rather than telling the customer the fix is installed. After a compatible deployed version is verified, the analyst can review a draft testing request.
+## The work these workflows address
 
-The artifacts establish design, not runtime effectiveness. This export did not access workplace systems, verify connector permissions, run these workflows, or measure accuracy or time savings. No internal scoring formulas, staff mappings, tenant IDs, ticket examples, or private links are reproduced.
+A Tier 2 analyst has to piece together ticket history, engineering fixes, release versions and installation evidence before saying anything to a client. That information sits in different places, and a closed fix does not mean the client has it installed.
+
+![Diagram: AI prepares the work and the analyst makes the decision (four workflows from sources to analyst decision)](images/chart-ca141d96fef30eef.png)
+
+## Tier 2 agent helper
+
+**The job.** Working a ticket means reading it, finding related cases, judging the likely cause and priority, then writing to the client or to engineering.
+
+**The workflow.** From a ticket number, it reads every field and comment, searches related tickets and checks install status when the decision depends on it. It returns a one-screen plan: likely cause with a confidence level, Impact Factor (IF) score, priority, status and next steps. It then drafts the customer reply and any engineering or DevOps ticket from standard templates.
+
+**How it helps my role.**
+
+- Triage follows the same IF scoring, priority and status rules on every ticket.
+- Customer replies keep internal theories, engineering ticket numbers and other clients’ cases out.
+- Gaps are listed for me to fill instead of being guessed.
+- Research has a set limit, so an incomplete picture produces stated unknowns rather than an open-ended search.
+
+**My control.** It is instructed to read and draft only: no posting comments, changing tickets or sending messages.
+
+## Release and maintenance checker
+
+**The job.** For each open ticket, I need to know whether its fix is built, released and installed in that client’s test or production environment.
+
+**The workflow.** It compares my open tickets with the Teams maintenance channel, release planning pages and DevOps and engineering tickets. It then lists the tickets ready to move to In Progress, Pending Release or Pending Client Acceptance, plus install-status moves for service requests. Each release or install recommendation carries its evidence, and unclear cases are marked for a human check.
+
+**How it helps my role.**
+
+- I run it daily, so ready tickets surface without my checking each one.
+- It guards against asking a client to test a fix that has not reached their environment.
+- A ticket with several fixes is not treated as ready while one is still open.
+- Patch releases are handled correctly: a higher version number does not always contain an earlier fix.
+- Upcoming upgrades that would miss a needed fix are flagged in advance.
+
+**My control.** It is strictly read-only. I make every status change. Other Tier 2 technicians can run it against their own queues.
+
+## Monthly client meeting prep
+
+**The job.** Before a client call, I need to know what is waiting on us, what is urgent and which fixes the client does not have yet.
+
+**The workflow.** Given a State and its main contact, it builds a prep document in a fixed order:
+
+1. Current product versions in production and test.
+2. The contact’s tickets, leading with anything awaiting our reply.
+3. Items to discuss first, including high-priority tickets and active problems.
+4. Finished fixes not yet installed in production.
+5. Tickets awaiting client acceptance.
+
+**How it helps my role.** Every client meeting starts from the same checklist, built from current ticket and install records. That lowers the chance of missing an unanswered question or stating the wrong version.
+
+**My control.** It reads Jira and Teams and writes only the prep document. An install it cannot confirm is reported as unconfirmed.
+
+## State support list update (v2)
+
+**The job.** The State support list is a tracking workbook that has to match Jira each week, ticket by ticket.
+
+**The workflow.** It updates status and days open, writes dated support notes where there has been new activity, records release versions on completed work, sorts tickets by who needs to act next and color-codes them. It then reads the sheet back to verify the result.
+
+**How it helps my role.**
+
+- The list shows at a glance what is waiting on the State, on the company or on a future release.
+- Tickets awaiting acceptance or closed show the release version, or why there is none.
+- Replaced notes are kept as cell comments, so history is not lost.
+
+**My control.** This workflow does edit the workbook. It asks me to approve values it proposes for blank fields and unknown versions, and to confirm any row removal.
+
+## Value to the team and next steps
+
+The main value is that support knowledge is written down as a procedure that runs, not held in one analyst’s memory.
+
+- **Consistency:** the same rules for scoring, status and client wording apply each time.
+- **Accuracy:** install claims must be backed by a source or marked unconfirmed.
+- **Onboarding:** new analysts can follow the team’s process from their first tickets. I have documented the ticket helper, release checker and meeting prep in Confluence.
+- **Oversight:** people remain responsible for customer messages and ticket changes.
