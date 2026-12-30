@@ -39,10 +39,10 @@ Columns: A Priority, B Ticket (`SUP-xxxxx`, hyperlinked), C Status, D Ticket Typ
 Every row whose Status is Pending Client Acceptance or Closed must have a support note that starts with the release version (if there was a code fix) or says why there's no version.
 - Fetch `fixVersions` and `resolutiondate` for these keys with `searchJiraIssuesUsingJql`, view `"evidence"`, fields `["fixVersions","resolutiondate"]`, no comments (about 40 keys per call).
 - Note format:
-  - Code fix: `"<Product> <version> – <current state>."` List several versions with `" / "` (e.g. `"Core App 5.174.0 / 5.179.0 – Closed 12/10."`). Normalize product stream labels consistently (e.g. `Core App`, `Inventory Module`, `Forecasting Module`).
+  - Code fix: `"<Product> <version> – <current state>."` List several versions with `" / "` (e.g. `"Core App 3.42.0 / 3.47.0 – Closed 12/10."`). Normalize product stream labels consistently (e.g. `Core App`, `Inventory Module`, `Forecasting Module`).
   - Closed with a blank or out-of-date note: `"<version> – Closed M/D."` using the resolution date.
   - No code fix: start with `"No code fix (<reason>)"` or `"No release (<reason>)"`, e.g. a configuration change, data correction or backfill, database key change, service request or incident, a duplicate of another `SUP` ticket (name it), or a product decision not to change anything. Then add `"Closed M/D."`
-  - Version not on `SUP`: if the `SUP` ticket has no `fixVersions`, check linked issues (`issue in linkedIssues(SUP-xxxxx)`) and any `DEV` or `SUP` ticket named in comments, and use that ticket's `fixVersions` (e.g. `"Core App 5.172.5 / 5.173.0 – Fixed by DEV-20001 …"`). A version taken from comments is also acceptable.
+  - Version not on `SUP`: if the `SUP` ticket has no `fixVersions`, check linked issues (`issue in linkedIssues(SUP-xxxxx)`) and any `DEV` or `SUP` ticket named in comments, and use that ticket's `fixVersions` (e.g. `"Core App 3.40.3 / 3.41.0 – Fixed by DEV-20001 …"`). A version taken from comments is also acceptable.
   - Still unknown: don't write a placeholder. List those rows for the user (row, ticket, type, category, closed date), read their comments, and propose notes in a table. Write them only after the user approves.
 - Bolding only part of a cell isn't possible here, so the version goes at the start of the note instead of being bolded.
 - Keep the old note: if the cell had text, put `"Updated MM/DD/YYYY (release version added). Previous note: <old>"` at the top of the cell's comment.

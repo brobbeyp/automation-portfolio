@@ -1,11 +1,11 @@
-# Support Workflow Design
+# Support Workflow Case Study
 
-A case study of AI-assisted support workflows for researching incidents, preparing action plans, drafting customer updates, and checking whether fixes have been deployed.
+How I use four AI-assisted workflows in Tier 2 support: working a ticket, checking whether fixes are installed, preparing for client meetings, and updating a weekly tracking sheet.
 
-The work separates investigation from communication. A planning stage organizes evidence, hypotheses, and unanswered questions into a brief; a drafting stage uses that brief to prepare an update for human review. A related release-checking design compares engineering status with deployment evidence.
+In each one, the AI gathers and organizes the evidence, and I review it, decide and act.
 
-**What this demonstrates:** breaking a complex support task into clear stages, carrying evidence between those stages, and keeping technical findings consistent with customer communication.
+**What this demonstrates:** breaking recurring support work into clear stages, backing each recommendation with evidence, and keeping a person in charge of customer messages and ticket changes.
 
-The case study presents the design using a fictional example. Organization-specific instructions and records are excluded; it documents the architecture rather than a standalone application.
+The case study describes workflows I use at work. Company, client and product names are left out, and time savings are my own estimates. The linked skills are redacted copies with made-up versions and ticket numbers.
 
-[Read the support workflow case study](support-workflow.md)
+[Read the case study](support-workflow.md)

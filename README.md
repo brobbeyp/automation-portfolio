@@ -21,14 +21,16 @@ I directed AI coding agents to build and check it, and it's still a work in prog
 ### Support Operations Skills
 **Technical Support · Workflow Automation · Release Tracking · Spreadsheet Reporting**
 
-Four AI assistant skills I designed to speed up recurring Tier 2 technical support work while keeping human review and safety checks in place. Company, client, and personal details have been removed for this portfolio.
+Four AI assistant skills I designed to speed up recurring Tier 2 technical support work while keeping human review and safety checks in place. They are shared with my company's approval. Names, ticket numbers, and versions have been removed or replaced with made-up ones.
+
+**Results (my estimates, not measured):** a ticket status update went from about 20 minutes to about 5, and a weekly tracking sheet that took at least two hours by hand now takes two prompts.
 
 - **[Tier 2 Agent Helper](skills/tier2-agent-helper/README.md)** — Researches a support ticket across Jira, Confluence, and Teams, summarizes the likely cause and next steps, and drafts customer updates or internal escalations for review without making any live changes.
 - **[Release and Maintenance Checker](skills/release-and-maintenance-checker/README.md)** — Compares open support tickets against actual software deployments in client Test and Production environments, flagging which tickets are ready to advance and catching fixes that haven't been installed yet.
 - **[Monthly Client Meeting Prep](skills/monthly-meeting-prep/README.md)** — Builds a ready-to-use client call brief covering installed software versions, priority issues, fixes waiting for production rollout, and open questions from the main client contact.
 - **[Client Support List Updater](skills/client-support-list-updater/README.md)** — Refreshes a weekly Excel support tracker directly from Jira, keeping previous notes as cell comments, checking that closed tickets include release versions, and verifying the sheet after updates.
 
-For an overview of the architecture and design principles behind these support workflows, see the **[Support Workflow Case Study →](case-studies/support-workflow.md)**.
+For how I use these workflows day to day, see the **[Support Workflow Case Study →](case-studies/support-workflow.md)**.
 
 ## Python Tools
 
@@ -65,6 +67,15 @@ The project includes input validation, error handling, response parsing, and tes
 
 [Explore the code and setup guide →](projects/ticket-review-workflow/README.md)
 
+### Daily Briefing
+**Python · JSON · Validation · Testing**
+
+A small tool that reads a list of tasks from a JSON file, checks it for missing or broken data, and prints a short daily briefing sorted into deadlines, focus, and other tasks.
+
+I wrote this one by hand while learning Python, with AI as a tutor and for small fixes.
+
+[Explore the project →](projects/workflow_daily_briefing/README.md)
+
 ## Personal & Reusable Skills
 
 ### Authenticated Web Workflow
@@ -98,6 +109,6 @@ It checks that captures show the right window, limits retries, avoids unwanted s
 
 This is a growing portfolio of projects and workflow designs developed with AI assistance. I use AI for guided development, review, troubleshooting, and documentation.
 
-Workspace Voice, Job Finder, Page Reader, and the Ticket Review Workflow contain executable Python with automated tests. AI coding agents wrote the code for Workspace Voice, Job Finder, and Page Reader under my direction. The custom skills are written instructions that guide an assistant with compatible tools; they are not standalone applications. Each project documents its own limits, and inclusion here does not imply production readiness.
+Workspace Voice, Job Finder, Page Reader, the Ticket Review Workflow, and Daily Briefing contain executable Python with automated checks. AI coding agents wrote the code for Workspace Voice, Job Finder, and Page Reader under my direction. The custom skills are written instructions that guide an assistant with compatible tools; they are not standalone applications. Each project documents its own limits, and inclusion here does not imply production readiness.
 
 Each project folder includes its own README with setup and usage details.

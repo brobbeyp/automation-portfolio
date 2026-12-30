@@ -11,11 +11,15 @@
 
 - Files containing malformed JSON raise a `ValueError` and files missing required fields raise a `ValueError` that names the missing field.
 
-- Running `run_assigner.py` executes the built-in assertions and prints the briefing for the hard-coded fixture path.
+- Running `run_assigner.py` executes the built-in assertions and then prints the briefing for `run_assigner_cases/testCase5.json`. It works from any folder and needs only Python:
+
+```
+python run_assigner.py
+```
 
 
 ### Output:
-- A successful run outputs the following briefing string:
+- An empty list of tasks gives the following briefing:
 
 ```
 Hello, Peter! Today's tasks are as follows:
@@ -42,7 +46,7 @@ Tasks with a deadline: None.
 Today's Focus: None.
 Other tasks: Prepare for Ronco today.
 ```
-- For multiple tasks in a single document, such as testCase5.json:
+- For multiple tasks in a single document, such as testCase5.json, which is the briefing the script prints:
 ```json
 [
     {

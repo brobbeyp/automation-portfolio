@@ -10,24 +10,34 @@ I have built four AI-assisted workflows that turn recurring Tier 2 support work 
 | --- | --- | --- | --- |
 | [Tier 2 agent helper](../skills/tier2-agent-helper/README.md) | Working a ticket | A ticket plan and drafts in house style | Consistent triage and customer communication |
 | [Release and maintenance checker](../skills/release-and-maintenance-checker/README.md) | Checking my open tickets, including daily | The tickets ready to change status, with evidence | Status reflects what is actually installed |
-| [Monthly meeting prep](../skills/monthly-meeting-prep/README.md) | Before a client meeting | A prep document for that state | I arrive knowing what needs an answer |
-| [State support list update (v2)](../skills/client-support-list-updater/README.md) | Weekly | A refreshed, verified tracking workbook | A current view of the State queue |
+| [Monthly meeting prep](../skills/monthly-meeting-prep/README.md) | Before a client meeting | A prep document for that client | I arrive knowing what needs an answer |
+| [Client support list update](../skills/client-support-list-updater/README.md) | Weekly | A refreshed, verified tracking workbook | A current view of the client's queue |
 
 ## The work these workflows address
 
 A Tier 2 analyst has to piece together ticket history, engineering fixes, release versions and installation evidence before saying anything to a client. That information sits in different places, and a closed fix does not mean the client has it installed.
 
-![Diagram: AI prepares the work and the analyst makes the decision (four workflows from sources to analyst decision)](images/chart-ca141d96fef30eef.png)
+**AI prepares the work, and the analyst makes the decision**
+
+```mermaid
+flowchart LR
+    S["Sources<br/>Jira tickets<br/>Confluence pages<br/>Teams maintenance posts"]
+    A["Analyst<br/>Reviews, decides,<br/>posts and updates"]
+    S --> H["Tier 2 agent helper<br/>Plan and draft a ticket"] --> A
+    S --> R["Release and maintenance checker<br/>Find tickets ready to move"] --> A
+    S --> M["Monthly meeting prep<br/>Prepare for the client call"] --> A
+    S --> C["Client support list update<br/>Refresh weekly tracking"] --> A
+```
 
 ## Tier 2 agent helper
 
 **The job.** Working a ticket means reading it, finding related cases, judging the likely cause and priority, then writing to the client or to engineering.
 
-**The workflow.** From a ticket number, it reads every field and comment, searches related tickets and checks install status when the decision depends on it. It returns a one-screen plan: likely cause with a confidence level, Impact Factor (IF) score, priority, status and next steps. It then drafts the customer reply and any engineering or DevOps ticket from standard templates.
+**The workflow.** From a ticket number, it reads every field and comment, searches related tickets and checks install status when the decision depends on it. It returns a one-screen plan: likely cause with a confidence level, impact score, priority, status and next steps. It then drafts the customer reply and any engineering or DevOps ticket from standard templates.
 
 **How it helps my role.**
 
-- Triage follows the same IF scoring, priority and status rules on every ticket.
+- Triage follows the same impact scoring, priority and status rules on every ticket.
 - Customer replies keep internal theories, engineering ticket numbers and other clients’ cases out.
 - Gaps are listed for me to fill instead of being guessed.
 - Research has a set limit, so an incomplete picture produces stated unknowns rather than an open-ended search.
@@ -54,7 +64,7 @@ A Tier 2 analyst has to piece together ticket history, engineering fixes, releas
 
 **The job.** Before a client call, I need to know what is waiting on us, what is urgent and which fixes the client does not have yet.
 
-**The workflow.** Given a State and its main contact, it builds a prep document in a fixed order:
+**The workflow.** Given a client and its main contact, it builds a prep document in a fixed order:
 
 1. Current product versions in production and test.
 2. The contact’s tickets, leading with anything awaiting our reply.
@@ -66,21 +76,32 @@ A Tier 2 analyst has to piece together ticket history, engineering fixes, releas
 
 **My control.** It reads Jira and Teams and writes only the prep document. An install it cannot confirm is reported as unconfirmed.
 
-## State support list update (v2)
+## Client support list update
 
-**The job.** The State support list is a tracking workbook that has to match Jira each week, ticket by ticket.
+**The job.** The client support list is a tracking workbook that has to match Jira each week, ticket by ticket.
 
 **The workflow.** It updates status and days open, writes dated support notes where there has been new activity, records release versions on completed work, sorts tickets by who needs to act next and color-codes them. It then reads the sheet back to verify the result.
 
 **How it helps my role.**
 
-- The list shows at a glance what is waiting on the State, on the company or on a future release.
+- The list shows at a glance what is waiting on the client, on us or on a future release.
 - Tickets awaiting acceptance or closed show the release version, or why there is none.
 - Replaced notes are kept as cell comments, so history is not lost.
 
 **My control.** This workflow does edit the workbook. It asks me to approve values it proposes for blank fields and unknown versions, and to confirm any row removal.
 
-## Value to the team and next steps
+## Results
+
+These are my own estimates, not measured times.
+
+| Task | Before | Now |
+| --- | --- | --- |
+| One ticket status update | About 20 minutes | About 5 minutes |
+| Weekly client support list | At least 2 hours by hand | Two prompts |
+
+I haven't measured accuracy or how many teammates use the workflows.
+
+## Value to the team
 
 The main value is that support knowledge is written down as a procedure that runs, not held in one analyst’s memory.
 

@@ -1,6 +1,8 @@
 from pathlib import Path
 import json
 
+CASES = Path(__file__).resolve().parent / "run_assigner_cases"
+
 
 def assign_item(item):
     if item["due_date"]:
@@ -423,14 +425,14 @@ if __name__ == "__main__":
 
     assert (  # Test successful run
         load_tasks(
-            r"C:\Users\brobb\Documents\Workspace\Code\Tutor\projects\workflow_daily_briefing\run_assigner_cases\testCase.json"
+            CASES / "testCase.json"
         )
         == expectedLoad
     )
 
     try:  # Test malformed JSON
         load_tasks(
-            r"C:\Users\brobb\Documents\Workspace\Code\Tutor\projects\workflow_daily_briefing\run_assigner_cases\testCase2.json"
+            CASES / "testCase2.json"
         )
     except ValueError as error:
         assert str(error) == "Malformed JSON in file"
@@ -439,7 +441,7 @@ if __name__ == "__main__":
 
     try:  # Test missing fields
         load_tasks(
-            r"C:\Users\brobb\Documents\Workspace\Code\Tutor\projects\workflow_daily_briefing\run_assigner_cases\testCase3.json"
+            CASES / "testCase3.json"
         )
     except ValueError as error:
         assert str(error) == "Required field, due_date, missing in task"
@@ -456,7 +458,7 @@ if __name__ == "__main__":
         (  # Test for single task JSON loading, assignment, grouping, string generation, and display output string.
             test_run(
                 load_tasks(
-                    r"C:\Users\brobb\Documents\Workspace\Code\Tutor\projects\workflow_daily_briefing\run_assigner_cases\testCase.json"
+                    CASES / "testCase.json"
                 )
             )
         )
@@ -473,7 +475,7 @@ if __name__ == "__main__":
         (  # Test for multiple task JSON loading, assignment, grouping, string generation, and display output string.
             test_run(
                 load_tasks(
-                    r"C:\Users\brobb\Documents\Workspace\Code\Tutor\projects\workflow_daily_briefing\run_assigner_cases\testCase5.json"
+                    CASES / "testCase5.json"
                 )
             )
         )
@@ -482,6 +484,8 @@ if __name__ == "__main__":
 
     assert (  # Test for
         briefing_from_file(
-            r"C:\Users\brobb\Documents\Workspace\Code\Tutor\projects\workflow_daily_briefing\run_assigner_cases\testCase5.json"
+            CASES / "testCase5.json"
         )
     ) == expectedTestRunMultipleTasks
+
+    print(briefing_from_file(CASES / "testCase5.json"))

@@ -1,11 +1,12 @@
 # Tier 2 Agent Helper
 
-A two-stage, read-only support skill that separates ticket investigation from communication drafting.
+A two-part, read-only support skill that keeps ticket investigation separate from customer communication.
 
-In **Part 1 (Planner)**, the skill runs a bounded research routine across Jira, Confluence, and Microsoft Teams to identify likely root cause, impact score, priority, valid workflow transitions, installed environment versions, and maintenance windows—then builds an internal handoff brief. In **Part 2 (Drafter)**, it generates plain-text customer replies, internal notes, engineering bug reports, DevOps requests, and service requests strictly from that brief using house-style templates, without inventing facts or exposing internal details to customers.
+- **Part 1, Planner:** researches a ticket across Jira, Confluence and Teams within a fixed limit. It gives a likely cause with a confidence level, a recommended priority and status, and next steps.
+- **Part 2, Drafter:** writes the customer reply or engineering ticket from the planner's brief, without adding facts or exposing internal details.
 
-**What this demonstrates:** Planner/Drafter separation of concerns, bounded tool-call budgets, strict read-only and PII/internal-leakage guardrails, workflow state-machine validation, and reusable structured templates across 25+ support scenarios.
+**What this demonstrates:** separating decisions from writing, limiting research, read-only and privacy guardrails, stating uncertainty, and leaving the final decision to a person.
 
-This is a redacted, generalized copy of a workplace utility skill. Organization names, tenant/channel/page/field IDs, proprietary product names, client lists, maintenance schedules, and internal policies have been replaced with generic equivalents and placeholders.
+**What's been changed:** this is a shortened public version of a skill I use at work, shared with my company's approval. The design and safety rules are real. Internal scoring, workflow details and the full template set have been removed and replaced with simplified examples. The versions, ticket numbers and sample case are made up.
 
 [Read the skill](SKILL.md)
