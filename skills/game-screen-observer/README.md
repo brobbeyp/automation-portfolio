@@ -1,11 +1,14 @@
 # Game Screen Observer
 
-An assistant skill designed to add conversation and context while someone plays a game. It uses individual screenshots to discuss visible events without taking control of the game.
+An AI assistant skill that provides brief, spoiler-safe commentary while someone plays a game—using individual screenshots while keeping the player completely in control.
 
-The work focuses on the boundary between what an assistant can observe and what it can reasonably conclude. The instructions require checking that captures show the correct window, limit screenshots and retries, and explain missed or uncertain details. They also address spoilers, unrelated content on screen, and keeping commentary useful.
+## What it does
+- **Verified visual context:** checks that each screenshot actually shows the game window before commenting, and stops cleanly when capture fails.
+- **Bounded behavior:** limits screenshot frequency and retries, avoids unrelated on-screen content, and keeps commentary concise instead of streaming continuous video or audio.
+- **Honest uncertainty:** clearly separates what is visible on screen from guesswork and avoids unwanted spoilers.
 
-**What this demonstrates:** designing AI interactions around visual evidence, handling tool limitations, and balancing responsiveness with careful observation.
+**What this demonstrates:** scoping AI interactions around real tool limitations, verifying inputs before responding, and designing guardrails for privacy and user control.
 
-The folder contains an instruction-based skill that depends on compatible screenshot tools. It does not provide continuous video or game audio.
+*Note: This is an instruction-based skill for an assistant with compatible screenshot tools. It does not capture continuous video or game audio.*
 
-[Read the observer skill](SKILL.md)
+[Read the full skill](SKILL.md)
