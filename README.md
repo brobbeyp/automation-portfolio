@@ -91,15 +91,15 @@ This public case study describes the architecture with a fictional example. Work
 
 [Read the case study →](case-studies/support-workflow.md)
 
-### Workplace Support Utility Skills (Redacted)
-**Jira & Confluence MCP · Release Reconciliation · Excel Automation · Guardrailed Drafting**
+### Support Operations Skills
+**Technical Support · Workflow Automation · Release Tracking · Spreadsheet Reporting**
 
-Four redacted utility skills I built to streamline Tier 2 technical support work—separating read-only investigation from drafting, reconciling installed releases against maintenance channels, preparing client meeting briefs, and syncing weekly support trackers:
+Four AI assistant skills I designed to speed up recurring Tier 2 technical support work while keeping human review and safety checks in place. Company, client, and personal details have been removed for this portfolio.
 
-- **[Tier 2 Agent Helper](skills/tier2-agent-helper/README.md)** — Two-stage Planner → Drafting Brief → Drafter skill with bounded research budgets, workflow state-machine rules, and 25+ house-style templates.
-- **[Release and Maintenance Checker](skills/release-and-maintenance-checker/README.md)** — Read-only release verifier with pre-flight access checks, Teams-as-source-of-truth reconciliation, and branch-aware Python version matching.
-- **[Monthly Client Meeting Prep](skills/monthly-meeting-prep/README.md)** — Read-only meeting brief generator pulling open tickets, contact-awaiting replies, installed TEST/PROD versions, and uninstalled fixes.
-- **[Client Support List Updater](skills/client-support-list-updater/README.md)** — Batched Jira-to-Excel Office.js sync that preserves prior notes as cell comments, enforces release-version annotations, and verifies writes.
+- **[Tier 2 Agent Helper](skills/tier2-agent-helper/README.md)** — Researches a support ticket across Jira, Confluence, and Teams, summarizes the likely cause and next steps, and drafts customer updates or internal escalations for review without making any live changes.
+- **[Release and Maintenance Checker](skills/release-and-maintenance-checker/README.md)** — Compares open support tickets against actual software deployments in client Test and Production environments, flagging which tickets are ready to advance and catching fixes that haven't been installed yet.
+- **[Monthly Client Meeting Prep](skills/monthly-meeting-prep/README.md)** — Builds a ready-to-use client call brief covering installed software versions, priority issues, fixes waiting for production rollout, and open questions from the main client contact.
+- **[Client Support List Updater](skills/client-support-list-updater/README.md)** — Refreshes a weekly Excel support tracker directly from Jira, keeping previous notes as cell comments, checking that closed tickets include release versions, and verifying the sheet after updates.
 
 ## About the work
 
