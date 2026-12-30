@@ -334,6 +334,53 @@ class PressTests(AgentVoiceTest):
                 self.assertEqual(agent_voice.main(["press", "start", "t4"]), 1)
         self.assertEqual(self.presses(), [])
 
+    def test_stop_press_works_from_any_terminal_or_when_off(self):
+        agent_voice.turn_on("t4", "Lead")
+        with patch("sys.stderr"):
+            self.assertEqual(agent_voice.main(["press", "stop", "t4"]), 1)  # The app isn't running
+            with self.assertRaises(ValueError):
+                agent_voice.press("stop", None)
+            with patch("agent_voice.app_running", return_value=True):
+                for bad in ("vps/t7", "../t4", "t4\n", ""):
+                    self.assertEqual(agent_voice.main(["press", "stop", bad]), 1, bad)
+                    self.assertEqual(agent_voice.main(["press", "start", bad]), 1, bad)
+                for button in ("start", "interrupt", "replay", "talk", "send"):
+                    self.assertEqual(agent_voice.main(["press", button, "t5"]), 1, button)
+                self.assertEqual(agent_voice.main(["press", "stop", "t5"]), 0)
+                self.assertEqual(agent_voice.take_presses("t4"), [])  # Default allow_stop=False discards wrong terminal
+                self.assertEqual(agent_voice.main(["press", "stop", "t5"]), 0)
+                self.assertEqual(agent_voice.take_presses("t4", allow_stop=True), ["stop"])
+                agent_voice.turn_off()
+                for button in ("start", "interrupt", "replay", "talk", "send"):
+                    self.assertEqual(agent_voice.main(["press", button, "t4"]), 1, button)
+                with self.assertRaises(ValueError):
+                    agent_voice.press("start", None)
+                self.assertEqual(agent_voice.main(["press", "stop", "t5"]), 0)
+                self.assertEqual(agent_voice.take_presses(None), [])  # Default allow_stop=False discards all
+                self.assertEqual(agent_voice.main(["press", "stop", "t5"]), 0)
+                self.assertEqual(agent_voice.take_presses(None, allow_stop=True), ["stop"])
+                agent_voice.press("stop", None)
+                self.assertEqual(agent_voice.take_presses(None, allow_stop=True), ["stop"])
+        self.press("stop", terminal="t5", age=6)
+        self.press("stop", terminal="t5", age=-60)
+        (self.folder / f"press-{uuid4().hex}.json").write_text('{"button": "stop", "terminal": "t5", "time": NaN}')
+        self.assertEqual(agent_voice.take_presses(None, allow_stop=True), [])
+        self.assertEqual(self.presses(), [])
+
+    def test_press_when_app_is_not_running_removes_stale_controls(self):
+        controls = self.folder / "controls.json"
+        agent_voice.publish_controls({"stop": True})
+        self.assertTrue(controls.exists())
+        with patch("sys.stderr"):
+            self.assertEqual(agent_voice.main(["press", "stop", "t4"]), 1)
+        self.assertFalse(controls.exists())
+        agent_voice.turn_on("t4", "Lead")
+        agent_voice.publish_controls({"start": True, "stop": True})
+        with patch("sys.stderr"):
+            self.assertEqual(agent_voice.main(["press", "start", "t4"]), 1)
+        self.assertFalse(controls.exists())
+        self.assertEqual(agent_voice.read_agent()["terminal"], "t4")
+
     def test_a_press_counts_from_the_click_not_from_when_it_was_written(self):
         agent_voice.turn_on("t4", "Lead")
 
@@ -713,24 +760,111 @@ class WindowTests(AgentVoiceTest):
 
     def test_turning_off_during_a_call_shows_the_window(self):
         self.fake_calls()
+        path = self.folder / "controls.json"
         self.press("start")
         self.wait(lambda: self.app.engine.worker is not None)
-        agent_voice.show_window.assert_not_called()
-        agent_voice.turn_on("t5", "Other")  # Its pane gets a Stop button
-        self.wait(lambda: self.app.engine.agent["terminal"] == "t5")
         agent_voice.show_window.assert_not_called()
         agent_voice.turn_off()
         self.wait(lambda: self.app.engine.agent is None)
         agent_voice.show_window.assert_called_once_with(0)
         self.assertIn("still on", self.app.status.get())
         self.assertIsNotNone(self.app.engine.worker)
+        self.wait(lambda: path.exists() and json.loads(path.read_bytes()) == {"stop": True})
         self.app.engine.stop_call()
-        self.wait(lambda: self.app.engine.worker is None)
+        self.wait(lambda: self.app.engine.worker is None and not path.exists())
         agent_voice.turn_on("t4", "Lead")
         self.wait(lambda: self.app.engine.agent is not None)
         agent_voice.turn_off()
         self.wait(lambda: self.app.engine.agent is None)
         agent_voice.show_window.assert_called_once()
+
+    def test_turning_off_while_call_is_stopping_does_not_show_window(self):
+        finish = threading.Event()
+        self.addCleanup(finish.set)
+
+        def run(config):
+            finish.wait(5)
+            self.app.engine.events.put(("ended", None))
+
+        self.app.engine.run = run
+        self.press("start")
+        self.wait(lambda: self.app.engine.worker is not None)
+        self.app.engine.stop_call()
+        self.assertEqual(self.app.status.get(), "Stopping…")
+        agent_voice.turn_off()
+        self.wait(lambda: self.app.engine.agent is None)
+        agent_voice.show_window.assert_not_called()
+        self.assertEqual(self.app.status.get(), "Stopping…")
+        finish.set()
+        self.wait(lambda: self.app.engine.worker is None)
+        self.assertEqual(self.app.status.get(), "Call ended")
+
+        agent_voice.turn_on("t4", "Lead")
+        self.wait(lambda: self.app.engine.agent == {"terminal": "t4", "name": "Lead"})
+        finish.clear()
+        self.press("start")
+        self.wait(lambda: self.app.engine.worker is not None)
+        agent_voice.turn_on("t5", "Other")
+        self.wait(lambda: self.app.engine.agent == {"terminal": "t5", "name": "Other"})
+        self.assertTrue(self.app.engine.stop.is_set())
+        agent_voice.turn_off()
+        self.wait(lambda: self.app.engine.agent is None)
+        agent_voice.show_window.assert_not_called()
+        self.assertEqual(self.app.status.get(), "Stopping…")
+        finish.set()
+        self.wait(lambda: self.app.engine.worker is None)
+        self.assertEqual(self.app.status.get(), "Call ended")
+
+    def test_switching_agent_during_a_call_stops_the_call_and_reads_new_agent(self):
+        self.fake_calls()
+        self.press("start")
+        self.wait(lambda: self.app.engine.worker is not None)
+        agent_voice.turn_on("t5", "Other")
+        self.wait(lambda: self.app.engine.agent == {"terminal": "t5", "name": "Other"}
+                  and self.app.engine.worker is None)
+        agent_voice.show_window.assert_not_called()
+        self.assertTrue(self.app.engine.state["talk_enabled"])
+        self.assertTrue(self.app.engine.state["start_enabled"])
+        self.wait(lambda: self.controls() == ["start"]
+                  and json.loads((self.folder / "controls.json").read_bytes())["talk"] is True)
+        self.reply("From five.", terminal="t5")
+        self.wait(lambda: self.spoken == [("From five. ", "one")])
+
+    def test_engaging_agent_during_standalone_call_stops_the_call(self):
+        path = self.folder / "controls.json"
+        agent_voice.turn_off()
+        self.wait(lambda: self.app.engine.agent is None)
+        self.fake_calls()
+        self.app.engine.start()
+        self.wait(lambda: self.app.engine.worker is not None)
+        self.wait(lambda: path.exists() and json.loads(path.read_bytes()) == {"stop": True})
+        agent_voice.turn_on("t5", "Other")
+        self.wait(lambda: self.app.engine.agent == {"terminal": "t5", "name": "Other"}
+                  and self.app.engine.worker is None)
+        agent_voice.show_window.assert_not_called()
+        self.assertTrue(self.app.engine.state["talk_enabled"])
+        self.assertTrue(self.app.engine.state["start_enabled"])
+
+    def test_stop_press_from_herdr_ends_call_even_from_another_pane_or_when_off(self):
+        self.fake_calls()
+        path = self.folder / "controls.json"
+        self.press("start")
+        self.wait(lambda: self.app.engine.worker is not None)
+        with patch("agent_voice.app_running", return_value=True):
+            agent_voice.press("stop", "t5")
+            self.wait(lambda: self.app.engine.worker is None)
+            self.press("start")
+            self.wait(lambda: self.app.engine.worker is not None)
+            agent_voice.turn_off()
+            self.wait(lambda: self.app.engine.agent is None
+                      and path.exists() and json.loads(path.read_bytes()) == {"stop": True})
+            self.press("stop", terminal="t5", age=6)
+            self.press("stop", terminal="t5", age=-60)
+            self.wait(lambda: not self.presses())
+            self.settle(0.2)
+            self.assertIsNotNone(self.app.engine.worker)
+            agent_voice.press("stop", "t5")
+            self.wait(lambda: self.app.engine.worker is None and not path.exists())
 
     def test_presses_in_herdr_reach_their_buttons(self):
         calls = self.fake_calls()

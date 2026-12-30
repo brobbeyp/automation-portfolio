@@ -12,7 +12,7 @@ const AGENT_VOICE = "C:/path/to/workspace-voice/agent_voice.py";
 const PYTHON = `${APP_DATA}/venv/Scripts/pythonw.exe`;
 const AGENT_FILE = `${APP_DATA}/agent-voice/agent.json`;
 const CONTROLS_FILE = `${APP_DATA}/agent-voice/controls.json`;
-const CALL_BUTTONS = [["start", "Start call"], ["stop", "Stop call"], ["interrupt", "Interrupt"], ["replay", "Replay reply"]];
+const CALL_BUTTONS = [["start", "Start call"], ["interrupt", "Interrupt"], ["replay", "Replay reply"]];
 const BUTTONS = ["talk", "send", ...CALL_BUTTONS.map(([button]) => button)]; // Talk and Send take turns in one place
 
 function icon(p, size, color) {
@@ -85,12 +85,14 @@ export default class Pane extends View {
     this.hovered = false;
     this.voice = null; // The terminal Workspace Voice reads aloud
     this.changing = false;
+    this.callActive = false; // Whether Workspace Voice has a live call running
     this.enabled = []; // The call buttons that work now
     this.pressing = new Set();
     if (checking()) return;
     cx.timer.every(2000, (cx) => { if (window()?.visible) this.readVoice(cx); });
     cx.timer.every(500, (cx) => { if (window()?.visible) this.readControls(cx); });
     this.readVoice(cx);
+    this.readControls(cx);
   }
 
   readVoice(cx) {
@@ -106,14 +108,19 @@ export default class Pane extends View {
       if (voice !== this.voice) {
         this.voice = voice;
         cx.notify();
+        this.readControls(cx);
       }
     });
   }
 
   readControls(cx) {
-    const terminal = this.voice && voiceTerminal(ownPane());
-    if (!terminal || this.voice !== terminal) {
-      this.enabled = [];
+    const terminal = voiceTerminal(ownPane());
+    if (!terminal) {
+      if (this.enabled.length || this.callActive) {
+        this.enabled = [];
+        this.callActive = false;
+        cx.notify();
+      }
       return;
     }
     cx.spawn(async (cx) => {
@@ -123,8 +130,10 @@ export default class Pane extends View {
       } catch {
         // Unreadable: nothing works until it can be read again
       }
-      const enabled = BUTTONS.filter(button => controls?.[button] === true);
-      if (enabled.join() !== this.enabled.join()) {
+      const callActive = controls?.stop === true;
+      const enabled = this.voice === terminal ? BUTTONS.filter(button => controls?.[button] === true) : [];
+      if (callActive !== this.callActive || enabled.join() !== this.enabled.join()) {
+        this.callActive = callActive;
         this.enabled = enabled;
         cx.notify();
       }
@@ -132,7 +141,8 @@ export default class Pane extends View {
   }
 
   pressButton(cx, terminal, button, label) {
-    if (checking() || !this.enabled.includes(button) || this.pressing.has(button)) return;
+    const allowed = button === "stop" ? this.callActive : this.enabled.includes(button);
+    if (checking() || !allowed || this.pressing.has(button)) return;
     this.pressing.add(button);
     const clicked = String(Date.now()); // An old press is dropped, even if Windows is slow to run the command
     cx.spawn(async (cx) => {
@@ -206,6 +216,22 @@ export default class Pane extends View {
       .child(svg(`mods/voice-pane/${recording ? "send" : "mic"}.svg`).size(14));
   }
 
+  endCallButton(t, pane, terminal) {
+    return div()
+      .id(`ph-stop-${pane}`)
+      .flex_none()
+      .p(3)
+      .rounded(4)
+      .text_color(t.blocked)
+      .hover((s) => s.bg(t.hover).text_color(t.foreground))
+      .tooltip("End call")
+      .on_click((_e, cx) => {
+        cx.stop_propagation();
+        this.pressButton(cx, terminal, "stop", "End call");
+      })
+      .child(svg("mods/voice-pane/stop.svg").size(14));
+  }
+
   voiceButton(t, pane, terminal, name) {
     const on = this.voice === terminal;
     return div()
@@ -277,6 +303,7 @@ export default class Pane extends View {
       .when(reading, el => el.child(h_flex().flex_none().gap(2).items_center()
         .child(this.talkButton(t, pane, voice, background ? sendChip(base, background) : null))
         .children(CALL_BUTTONS.map(([button, label]) => this.callButton(t, pane, voice, button, label)))))
+      .when(Boolean(voice) && this.callActive, el => el.child(this.endCallButton(t, pane, voice)))
       .when(Boolean(voice), el => el.child(this.voiceButton(t, pane, voice, name)))
       .when(this.hovered, el => el
         .child(this.button(t, `ph-r-${pane}`, "split-right", "pane.split", { direction: "right", pane }))

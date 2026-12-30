@@ -51,7 +51,9 @@ Click the speaker button on a Claude Code, Antigravity CLI, Codex CLI or Gemini 
 - Code blocks, tables and web addresses are skipped. Long replies are read in full, as in calls; click Interrupt to stop.
 - Replies that arrive during a call wait until it ends. Only the newest waiting reply is read.
 - **Interrupt** stops a reading and **Replay reply** repeats the last one.
-- While an agent is on, its pane also has **Start call**, **Stop call**, **Interrupt** and **Replay reply** buttons. They press the same buttons in the app, so they are dimmed when those are. **Start call** turns on the microphone, as in the app. A press the app can't act on within 5 seconds is dropped, except **Send** and **Interrupt** while you are being recorded (below), because the microphone is on until then. Turning the agent off doesn't end a call, so the app comes forward to show its Stop button.
+- While an agent is on, its pane also has **Start call**, **Interrupt** and **Replay reply** buttons. They press the same buttons in the app, so they are dimmed when those are. **Start call** turns on the microphone, as in the app. A press the app can't act on within 5 seconds is dropped, except **Send** and **Interrupt** while you are being recorded (below), because the microphone is on until then.
+- While a live call is active, an **End call** button appears beside the speaker icon on agent panes, so you can end the call from Herdr even on another pane or after turning agent voice off.
+- Turning on an agent during a live call, whether another one or the same one again, stops the call and reads that agent. Turning the active agent off during a live call keeps the call running and brings the window forward.
 
 #### Talking to the agent
 Click the microphone button on that agent's pane, or **Talk to agent** in the app, and speak. Click it again (now **Send**) when you are done. Your words are typed into the agent and submitted right away, and its reply is read aloud.

@@ -267,20 +267,28 @@ def take_replies(terminal):
 # The app's call buttons, shown in Herdr
 
 def press(button, terminal, clicked=None):
-    """Ask the running app to press one of its buttons, if this terminal is the one that is on."""
+    """Ask the running app to press one of its buttons, if this terminal is the one that is on (or Stop)."""
     pressed = time.time() if clicked is None else float(clicked) / 1000  # Before any wait for the lock
     if button not in BUTTONS:
         raise ValueError("Not a button")
+    if terminal is not None and (not isinstance(terminal, str) or not TERMINAL.fullmatch(terminal)):
+        raise ValueError("Not a terminal on this computer")
     with state_lock():
-        if not app_running() or (patiently(read_agent) or {}).get("terminal") != terminal:
+        if not app_running():
+            with contextlib.suppress(OSError):
+                patiently(lambda: (FOLDER / "controls.json").unlink(missing_ok=True))
+            raise ValueError("Workspace Voice is not running")
+        if button != "stop" and (terminal is None or (patiently(read_agent) or {}).get("terminal") != terminal):
             raise ValueError("Workspace Voice is not on for this terminal")
         if button in ("start", "talk"):
             let_app_come_forward()  # It does when a key is missing
+        FOLDER.mkdir(parents=True, exist_ok=True)
         write(FOLDER / f"press-{uuid4().hex}.json", {"terminal": terminal, "button": button, "time": pressed})
 
 
-def take_presses(terminal, recording_since=None):
-    """Delete every waiting press and return this terminal's recent ones in order. None only deletes them.
+def take_presses(terminal, recording_since=None, allow_stop=False):
+    """Delete every waiting press and return this terminal's recent ones in order. None only deletes them
+    (unless allow_stop is true, which still accepts recent Stop presses).
 
     recording_since is when the recording that is on started. The microphone stays on until Send or Interrupt,
     so while recording those are good at any age if they were pressed after it started.
@@ -291,6 +299,9 @@ def take_presses(terminal, recording_since=None):
         with contextlib.suppress(KeyError, TypeError):
             # One from the future is as suspect as an old one: the clock was changed. A second allows for its steps.
             button, age = waiting["button"], now - waiting["time"]
+            if allow_stop and button == "stop" and -1 <= age <= PRESS_LIMIT:
+                presses.append((waiting["time"], button))
+                continue
             ends_recording = (button in ("send", "interrupt") and recording_since is not None
                               and waiting["time"] >= recording_since)
             if (terminal is not None and waiting["terminal"] == terminal and button in BUTTONS and age >= -1
@@ -309,6 +320,7 @@ def publish_controls(controls):
     with contextlib.suppress(FileNotFoundError):
         if path.read_bytes() == json.dumps(controls).encode():
             return
+    FOLDER.mkdir(parents=True, exist_ok=True)
     write(path, controls)
 
 

@@ -882,8 +882,10 @@ class Engine:
                 self.ended_agent = None
                 self.next_check = time.monotonic() + AGENT_CHECK
                 agent_voice.take_presses(None)  # Also any from before this window was ready
-            if agent is None and self.worker is not None and self.close_by is None:
-                # Herdr's Stop button goes away with the voice, so show the one here
+                if agent is not None and self.worker is not None and not self.stop.is_set() and self.close_by is None:
+                    self.stop_call()
+            if agent is None and self.worker is not None and not self.stop.is_set() and self.close_by is None:
+                # Show the window too when agent voice is turned off during a call
                 self.show(status="Agent voice is off, but this call is still on. Press Stop to end it.")
                 self.bring_forward()
             self.agent = agent
@@ -891,15 +893,19 @@ class Engine:
                       agent_on=agent is not None)
             self.show_talk()
         recording_since = self.talk.started if self.talk is not None and self.talk.phase == "recording" else None
-        for name in agent_voice.take_presses(agent["terminal"] if agent and self.close_by is None else None,
-                                             recording_since):
+        for name in agent_voice.take_presses(
+            agent["terminal"] if agent and self.close_by is None else None,
+            recording_since,
+            allow_stop=self.close_by is None,
+        ):
             self.press_from_herdr(name)
         reply = agent_voice.take_replies(agent and agent["terminal"])
         if agent is not None and reply is not None:
             self.waiting, self.replaying = reply, False
             self.read_next()
         try:
-            agent_voice.publish_controls(self.button_states() if agent else None)
+            controls = self.button_states() if agent else ({"stop": True} if self.state["stop_enabled"] else None)
+            agent_voice.publish_controls(controls)
         except OSError:
             pass  # Tried again next time
         if agent is not None and not self.checking and time.monotonic() >= self.next_check:
