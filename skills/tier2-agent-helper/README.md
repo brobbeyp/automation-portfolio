@@ -7,6 +7,6 @@ A two-part, read-only support skill that keeps ticket investigation separate fro
 
 **What this demonstrates:** separating decisions from writing, limiting research, read-only and privacy guardrails, stating uncertainty, and leaving the final decision to a person.
 
-**What's been changed:** this is a shortened public version of a skill I use at work, shared with my company's approval. The design and safety rules are real. Internal scoring, workflow details and the full template set have been removed and replaced with simplified examples. The versions, ticket numbers and sample case are made up.
+**What's been changed:** this is a shortened public version of a skill I use at work. The design and safety rules are real. Internal scoring, workflow details and the full template set have been removed and replaced with simplified examples. The versions, ticket numbers and sample case are made up.
 
 [Read the skill](SKILL.md)

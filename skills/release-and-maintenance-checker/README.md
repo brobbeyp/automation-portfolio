@@ -6,6 +6,6 @@ Instead of relying on memory or simple version comparisons, the skill verifies c
 
 **What this demonstrates:** pre-flight identity and permission checks, multi-source reconciliation with an explicit source-of-truth hierarchy, script-assisted branch/version matching instead of error-prone visual inspection, and safe scheduled-run reporting.
 
-**What's been changed:** this is a redacted copy of a skill I use at work, shared with my company's approval. Organization, client and product names, account and page IDs, ticket numbers, versions and dates have been removed or replaced with made-up ones. The checking steps and status rules are still shown, because they are the main part of the design.
+**What's been changed:** this is a redacted copy of a skill I use at work. Organization, client and product names, account and page IDs, ticket numbers, versions and dates have been removed or replaced with made-up ones. The checking steps and status rules are still shown, because they are the main part of the design.
 
 [Read the skill](SKILL.md)

@@ -21,7 +21,7 @@ I directed AI coding agents to build and check it, and it's still a work in prog
 ### Support Operations Skills
 **Technical Support · Workflow Automation · Release Tracking · Spreadsheet Reporting**
 
-Four AI assistant skills I designed to speed up recurring Tier 2 technical support work while keeping human review and safety checks in place. They are shared with my company's approval. Names, ticket numbers, and versions have been removed or replaced with made-up ones.
+Four AI assistant skills I designed to speed up recurring Tier 2 technical support work while keeping human review and safety checks in place. Names, ticket numbers, and versions have been removed or replaced with made-up ones.
 
 **Results (my estimates, not measured):** a ticket status update went from about 20 minutes to about 5, and a weekly tracking sheet that took at least two hours by hand now takes two prompts.
 
