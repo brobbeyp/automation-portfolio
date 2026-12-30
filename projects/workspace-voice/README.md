@@ -24,7 +24,7 @@ Then I began running several coding agents at once in Herdr, a desktop app that 
 
 - **Talk to an agent.** Click the microphone on an agent's pane, speak, and click Send. Your words are typed into that agent.
 - **Hear replies.** The agent's answer is read aloud in the ElevenLabs voice you choose, skipping code, tables and links.
-- **Switch agents.** One agent is active at a time. Click another agent's speaker button to switch.
+- **Switch agents.** One agent is active at a time. Click another agent's speaker button to switch—if a live call is running, it stops automatically, and a separate End call button stays beside the speaker icon while a call is active.
 - **Just chat.** Have a live voice conversation with an assistant, interrupt it, and replay answers. It remembers short facts between calls, in a text file you can edit.
 
 It works with Claude Code, Antigravity CLI, Codex CLI and Gemini CLI.
