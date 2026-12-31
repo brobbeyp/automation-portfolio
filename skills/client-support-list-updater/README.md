@@ -12,6 +12,6 @@ An AI assistant skill that refreshes a weekly client support tracker in Excel fr
 
 **Result:** I estimate the update used to take at least two hours by hand. It now takes two prompts. This is my estimate, not a measured time.
 
-*Note: This is a redacted copy of a skill I use at work. Organization, client, personal, and product names, links, ticket numbers, and versions have been removed or replaced with made-up ones. The steps, sheet layout, and category names are still shown.*
+*Note: This is a redacted copy of a skill I created to apply AI to my day-to-day workflows as a technical support analyst. Organization, client, personal, and product names, links, ticket numbers, and versions have been removed or replaced with made-up ones. The steps, sheet layout, and category names are still shown.*
 
 [Read the full skill](SKILL.md) · [See how I use it](../../case-studies/support-workflow.md#client-support-list-update)

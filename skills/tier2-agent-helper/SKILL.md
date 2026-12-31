@@ -5,7 +5,7 @@ description: "Tier 2 support helper: researches a support ticket, plans the next
 
 # Tier 2 Agent Helper
 
-This is a shortened public version of a skill I use at work. The design and safety rules are real. The scoring, workflow, templates and example are simplified stand-ins, and names, versions and ticket numbers are made up.
+This is a shortened public version of a skill I created to apply AI to my day-to-day workflows as a technical support analyst. The design and safety rules are real. The scoring, workflow, templates and example are simplified stand-ins, and names, versions and ticket numbers are made up.
 
 The skill has two parts that run in order:
 

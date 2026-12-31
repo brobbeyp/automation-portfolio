@@ -8,6 +8,6 @@ An AI assistant skill that researches a support ticket, plans the next steps, an
 
 **What this demonstrates:** separating decisions from writing, limiting research, protecting private information, stating uncertainty, and leaving the final decision to a person.
 
-*Note: This is a shortened public version of a skill I use at work. The design and safety rules are real. Internal scoring, workflow details, and the full template set have been removed and replaced with simplified examples. The versions, ticket numbers, and sample case are made up.*
+*Note: This is a shortened public version of a skill I created to apply AI to my day-to-day workflows as a technical support analyst. The design and safety rules are real. Internal scoring, workflow details, and the full template set have been removed and replaced with simplified examples. The versions, ticket numbers, and sample case are made up.*
 
 [Read the full skill](SKILL.md) · [See how I use it](../../case-studies/support-workflow.md#tier-2-agent-helper)

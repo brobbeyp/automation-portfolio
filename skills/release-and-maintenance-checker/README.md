@@ -10,6 +10,6 @@ An AI assistant skill that checks which open support tickets are ready to move f
 
 **What this demonstrates:** checking access up front, resolving conflicts between sources, using code where judging by eye is error-prone, and reporting safely on a schedule.
 
-*Note: This is a redacted copy of a skill I use at work. Organization, client, and product names, account and page IDs, ticket numbers, versions, and dates have been removed or replaced with made-up ones. The checking steps and status rules are still shown, because they are the main part of the design.*
+*Note: This is a redacted copy of a skill I created to apply AI to my day-to-day workflows as a technical support analyst. Organization, client, and product names, account and page IDs, ticket numbers, versions, and dates have been removed or replaced with made-up ones. The checking steps and status rules are still shown, because they are the main part of the design.*
 
 [Read the full skill](SKILL.md) · [See how I use it](../../case-studies/support-workflow.md#release-and-maintenance-checker)

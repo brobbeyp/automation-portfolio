@@ -9,6 +9,6 @@ An AI assistant skill that prepares a client meeting brief from support tickets,
 
 **What this demonstrates:** combining several sources without changing them, comparing installed versions with fixed versions, and producing a consistent document that is honest about gaps.
 
-*Note: This is a redacted copy of a skill I use at work. Organization, client, and product names, account IDs, and internal links have been replaced with placeholders. The steps and document layout are still shown.*
+*Note: This is a redacted copy of a skill I created to apply AI to my day-to-day workflows as a technical support analyst. Organization, client, and product names, account IDs, and internal links have been replaced with placeholders. The steps and document layout are still shown.*
 
 [Read the full skill](SKILL.md) · [See how I use it](../../case-studies/support-workflow.md#monthly-client-meeting-prep)
