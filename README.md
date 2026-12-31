@@ -32,6 +32,13 @@ Four AI assistant skills I designed to speed up recurring Tier 2 technical suppo
 
 For how I use these workflows day to day, see the **[Support Workflow Case Study →](case-studies/support-workflow.md)**.
 
+### How I Use Agentic Coding (`/build` Workflow)
+**Multi-Agent Orchestration · Docker Sandboxing · Cross-Model Review · Offline Test Gates**
+
+An architecture overview of how I run AI coding agents safely across my workspace—combining an Obsidian + Herdr hub with a WSL2 Docker `/build` pipeline where one model builds, a second model reviews read-only, and an offline `--network=none` gate runs before I approve a merge.
+
+[Read the architecture overview & diagrams →](case-studies/agentic-build-workflow.md)
+
 ## Python Tools
 
 ### Job Finder
