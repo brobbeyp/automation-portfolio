@@ -620,6 +620,10 @@ h3 {
 }
 
 @media (max-width: 640px) {
+  .site-header {
+    position: static;
+  }
+
   .container {
     padding-inline: 16px;
   }
