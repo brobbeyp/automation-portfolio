@@ -72,10 +72,12 @@
   <!-- Human -> Herdr & Workspace Voice -->
   <path d="M 232 226 C 260 226, 266 233, 289 233" fill="none" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-muted)" />
 
-  <!-- Lead Agent -> Sandboxed /build (spacious 112px gap for Approved plan pill) -->
-  <path d="M 656 311 C 728 311, 728 226, 781 226" fill="none" stroke="#4B8BF5" stroke-width="1.5" marker-end="url(#arrow-blue)" />
-  <rect x="678" y="194" width="100" height="24" rx="12" fill="#0D1117" stroke="#223A63" stroke-width="1" />
-  <text x="728" y="210" text-anchor="middle" class="sans edge-label" fill="#93C5FD">Approved plan</text>
+  <!-- Lead Agent -> Sandboxed /build (pill aligned along and underneath the arrow) -->
+  <path d="M 656 308 L 781 226" fill="none" stroke="#4B8BF5" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+  <g transform="translate(729, 285) rotate(-33)">
+    <rect x="-48" y="-11" width="96" height="22" rx="11" fill="#0D1117" stroke="#223A63" stroke-width="1" />
+    <text x="0" y="4" text-anchor="middle" class="sans edge-label" fill="#93C5FD">Approved plan</text>
+  </g>
 
   <!-- Sandboxed /build -> Return Report Card -> Human -->
   <path d="M 888 304 L 888 413 Q 888 423 878 423 L 751 423" fill="none" stroke="#2FB686" stroke-width="1.5" marker-end="url(#arrow-green)" />
