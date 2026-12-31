@@ -12,35 +12,7 @@ I use multiple AI coding agents side by side—primarily Claude Code and Google 
 
 Everything lives in a local Git-backed Obsidian workspace paired with **Herdr** (a multi-pane terminal app for running agents side by side) and **Workspace Voice** (a voice layer I directed agents to build so I can talk through plans faster than typing).
 
-```mermaid
-%%{init: {'flowchart': {'nodeSpacing': 18, 'rankSpacing': 50, 'padding': 14, 'curve': 'basis'}}}%%
-flowchart LR
-    U["<b>Human (Decision Owner)</b><hr/>Sets goals &amp; limits<br/>Approves specs, merges &amp; pushes"]
-
-    subgraph Hub["Local Workspace (Windows)"]
-        direction TB
-        W["<b>Obsidian Vault + AGENTS.md</b><hr/>Plain Markdown notes, rules &amp; logs<br/>Every session committed to Git"]
-        H["<b>Herdr + Workspace Voice</b><hr/>Multiple agents side by side<br/>Voice planning; manual approvals only"]
-        L["<b>Lead Agent</b><hr/>Plans with me &amp; drives sandbox.py<br/>Never merges or pushes unasked"]
-    end
-
-    S["<b>Sandboxed /build (WSL2 + Docker)</b><hr/>Isolated build, cross-model review,<br/>offline test gate &amp; export"]
-
-    U --> H --> L
-    W -.->|"Shared rules &amp; context"| L
-    L -->|"Approved spec"| S
-    S -->|"Diff, gate &amp; review report"| U
-
-    classDef human fill:#064e3b,stroke:#10b981,stroke-width:1.5px,color:#ecfdf5
-    classDef hub fill:#1e293b,stroke:#64748b,stroke-width:1.5px,color:#f8fafc
-    classDef sandbox fill:#172554,stroke:#3b82f6,stroke-width:1.5px,color:#eff6ff
-
-    class U human
-    class W,H,L hub
-    class S sandbox
-
-    style Hub fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:4 4
-```
+![Diagram: Workspace and Agent Architecture showing Human decision owner, Local Windows Workspace, and Sandboxed /build in WSL2 and Docker](images/workspace-architecture.svg)
 
 ### Core Workspace Guardrails (`AGENTS.md`)
 - **Truthfulness first:** agents separate what they verified, what I reported, and what they are guessing.
@@ -54,33 +26,7 @@ flowchart LR
 
 For non-trivial features and fixes, I run `/build` through a local orchestrator (`sandbox.py`) backed by an isolated WSL2 distro (`automount=false`, `interop=false`) and hardened Docker containers.
 
-```mermaid
-%%{init: {'flowchart': {'nodeSpacing': 16, 'rankSpacing': 42, 'padding': 12, 'curve': 'basis'}}}%%
-flowchart TD
-    P["<b>1. Plan &amp; Spec (Windows)</b><hr/>Clarify edge cases, risk tier &amp; file scope<br/>Human approves spec"]
-    I["<b>2. Initialize Isolated Copy</b><hr/>Bundle committed base branch into WSL2 Docker<br/>Checkout build/&lt;task&gt;"]
-    B["<b>3. Build Container</b><hr/>Builder agent implements spec &amp; tests<br/>Filtered HTTPS egress · subscription auth only"]
-    R["<b>4. Cross-Model Read-Only Review</b><hr/>Separate model audits diff on :ro mount<br/>High effort · cannot edit files"]
-    F["<b>5. Fix &amp; Targeted Recheck</b><hr/>Builder fixes valid findings<br/>Second review checks the fix diff"]
-    G["<b>6. Offline Test Gate</b><hr/>--network=none · zero credentials<br/>Tests &amp; syntax checks must pass"]
-    E["<b>7. Diff &amp; Throwaway Export</b><hr/>Surface any protected-file edits<br/>Export exact gated commit to build/&lt;task&gt;"]
-    M["<b>8. Human Review &amp; Merge</b><hr/>Manual test on Windows if needed<br/>Explicit yes to merge · separate yes to push"]
-
-    P --> I --> B --> R
-    R -->|"Findings"| F --> G
-    R -->|"No findings"| G
-    G --> E --> M
-
-    classDef human fill:#064e3b,stroke:#10b981,stroke-width:1.5px,color:#ecfdf5
-    classDef build fill:#172554,stroke:#3b82f6,stroke-width:1.5px,color:#eff6ff
-    classDef check fill:#3b0764,stroke:#a855f7,stroke-width:1.5px,color:#faf5ff
-    classDef gate fill:#1e293b,stroke:#64748b,stroke-width:1.5px,color:#f8fafc
-
-    class P,M human
-    class I,B,F build
-    class R check
-    class G,E gate
-```
+![Diagram: Sandboxed /build Pipeline showing all 8 stages from Plan and Spec through Isolated Copy, Build Container, Cross-Model Read-Only Review, Fix and Recheck, Offline Test Gate, Diff and Export, and Human Merge](images/build-pipeline.svg)
 
 ### Why each separation matters
 - **Different models for building vs. reviewing:** By default, Antigravity builds and fixes while Claude Opus reviews read-only (and roles can swap when quotas are tight). A separate model catches assumptions the builder missed.

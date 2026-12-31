@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" aria-label="Workspace Architecture: Human decision owner, Local Windows Workspace with Obsidian Vault, Herdr plus Workspace Voice, and Lead Agent, connected to Sandboxed /build in WSL2 and Docker.">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+      .mono { font-family: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+      .title { font-size: 15px; font-weight: 600; fill: #F0F4F8; }
+      .body { font-size: 12.5px; font-weight: 400; fill: #A8B5C8; }
+      .region-label { font-size: 11.5px; font-weight: 600; fill: #8B9BB2; letter-spacing: 0.04em; }
+      .edge-label { font-size: 11.5px; font-weight: 500; fill: #9FB0C7; }
+      .heading { font-size: 17px; font-weight: 600; fill: #F0F4F8; }
+      .subhead { font-size: 12.5px; font-weight: 400; fill: #8B9BB2; }
+    </style>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4B8BF5" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2FB686" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="409" rx="16" fill="#0D1117" stroke="#243041" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="32" y="38" class="sans heading">Workspace &amp; Agent Architecture</text>
+  <text x="32" y="58" class="sans subhead">Human owns specs, merges, and pushes · Agents run inside explicit workspace and container boundaries</text>
+
+  <!-- Center Region Container -->
+  <rect x="294" y="84" width="372" height="270" rx="14" fill="#111720" stroke="#263346" stroke-width="1" stroke-dasharray="5 5" />
+  <text x="314" y="108" class="sans region-label">LOCAL WORKSPACE (WINDOWS)</text>
+
+  <!-- Card 1: Human (Left) -->
+  <rect x="32" y="148" width="214" height="156" rx="12" fill="#11211C" stroke="#257A5E" stroke-width="1.5" />
+  <text x="50" y="176" class="sans title">Human</text>
+  <text x="50" y="194" class="sans subhead" fill="#6EE7B7">Decision Owner</text>
+  <line x1="50" y1="208" x2="228" y2="208" stroke="#1E4B3C" stroke-width="1" />
+  <text x="50" y="232" class="sans body">Sets goals &amp; safety limits</text>
+  <text x="50" y="254" class="sans body">Approves specs &amp; merges</text>
+  <text x="50" y="276" class="sans body">Approves every GitHub push</text>
+
+  <!-- Center Card A: Obsidian Vault + AGENTS.md -->
+  <rect x="314" y="122" width="332" height="66" rx="10" fill="#161E2B" stroke="#2B394F" stroke-width="1" />
+  <text x="332" y="146" class="sans title">Obsidian Vault + AGENTS.md</text>
+  <line x1="332" y1="156" x2="628" y2="156" stroke="#263346" stroke-width="1" />
+  <text x="332" y="175" class="sans body">Plain Markdown rules &amp; logs · Git commit per session</text>
+
+  <!-- Center Card B: Herdr + Workspace Voice -->
+  <rect x="314" y="200" width="332" height="66" rx="10" fill="#161E2B" stroke="#2B394F" stroke-width="1" />
+  <text x="332" y="224" class="sans title">Herdr + Workspace Voice</text>
+  <line x1="332" y1="234" x2="628" y2="234" stroke="#263346" stroke-width="1" />
+  <text x="332" y="253" class="sans body">Agents side by side · Voice planning, manual approvals</text>
+
+  <!-- Center Card C: Lead Agent -->
+  <rect x="314" y="278" width="332" height="66" rx="10" fill="#161E2B" stroke="#2B394F" stroke-width="1" />
+  <text x="332" y="302" class="sans title">Lead Agent</text>
+  <line x1="332" y1="312" x2="628" y2="312" stroke="#263346" stroke-width="1" />
+  <text x="332" y="331" class="sans body">Plans &amp; drives sandbox.py · Never merges unasked</text>
+
+  <!-- Card 3: Sandboxed /build (Right) -->
+  <rect x="714" y="148" width="214" height="156" rx="12" fill="#121C2E" stroke="#356AC3" stroke-width="1.5" />
+  <text x="732" y="176" class="sans title">Sandboxed /build</text>
+  <text x="732" y="194" class="sans subhead" fill="#93C5FD">WSL2 + Docker Engine</text>
+  <line x1="732" y1="208" x2="910" y2="208" stroke="#223A63" stroke-width="1" />
+  <text x="732" y="232" class="sans body">Isolated build container</text>
+  <text x="732" y="254" class="sans body">Cross-model :ro review</text>
+  <text x="732" y="276" class="sans body">Offline test gate &amp; export</text>
+
+  <!-- Arrows -->
+  <!-- Human -> Herdr + Workspace Voice -->
+  <path d="M 246 226 C 276 226, 282 233, 311 233" fill="none" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-muted)" />
+
+  <!-- Lead Agent -> Sandboxed /build -->
+  <path d="M 646 311 C 684 311, 682 226, 711 226" fill="none" stroke="#4B8BF5" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+  <text x="680" y="213" text-anchor="middle" class="sans edge-label">Spec</text>
+
+  <!-- Sandboxed /build -> Human (Review & gate report return loop along bottom) -->
+  <path d="M 821 304 L 821 372 Q 821 382 811 382 L 149 382 Q 139 382 139 372 L 139 307" fill="none" stroke="#2FB686" stroke-width="1.5" marker-end="url(#arrow-green)" />
+  <rect x="378" y="369" width="204" height="24" rx="12" fill="#0D1117" stroke="#1E4B3C" stroke-width="1" />
+  <text x="480" y="385" text-anchor="middle" class="sans edge-label" fill="#6EE7B7">Diff, gate &amp; review report</text>
+</svg>
