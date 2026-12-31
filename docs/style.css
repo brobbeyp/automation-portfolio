@@ -413,6 +413,11 @@ h3 {
   border-radius: var(--radius-md);
 }
 
+/* Shown only on small screens, where diagrams scroll sideways */
+.diagram-hint {
+  display: none;
+}
+
 .diagram-stack {
   display: flex;
   flex-direction: column;
@@ -635,6 +640,36 @@ h3 {
   .sub-grid,
   .card-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Diagrams: keep text at full size and scroll, instead of shrinking to fit */
+  .diagram-figure {
+    min-width: 0;
+  }
+
+  .diagram-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .diagram-hint a {
+    padding-block: 8px;
+  }
+
+  .diagram-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: var(--radius-md);
+  }
+
+  .diagram-figure img {
+    width: auto;
+    max-width: none;
   }
 }
 
