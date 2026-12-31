@@ -641,6 +641,25 @@ h3 {
     padding: 20px;
   }
 
+  .section-head,
+  .feature-header-row,
+  .feature-block h3,
+  .feature-block .meta-tags,
+  .sub-card-title,
+  .project-card h3,
+  .project-card .meta-tags,
+  .about-box h2 {
+    text-align: center;
+  }
+
+  .section-intro {
+    margin-inline: auto;
+  }
+
+  .feature-header-row {
+    justify-content: center;
+  }
+
   .sub-grid,
   .card-grid {
     grid-template-columns: 1fr;
