@@ -222,7 +222,8 @@ a:hover {
 
 .hero-inner {
   max-width: 780px;
-  margin-inline: 0;
+  margin-inline: auto;
+  text-align: center;
 }
 
 h1 {
@@ -235,7 +236,7 @@ h1 {
 }
 
 .lead {
-  margin: 0 0 28px;
+  margin: 0 auto 28px;
   max-width: 66ch;
   color: var(--text-secondary);
   font-size: 18px;
@@ -246,6 +247,7 @@ h1 {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 
