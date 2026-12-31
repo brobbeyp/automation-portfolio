@@ -63,9 +63,9 @@
                 What I say shapes a written plan that I review before any build starts. Approvals and slash commands are never executed by voice, API keys are encrypted for Windows, and switching agents automatically stops any active live call.
               </p>
               <ul class="key-points">
-                <li><strong>Human-in-the-loop safety:</strong> no approvals by voice, command prefixes stripped, microphone limited between clicks.</li>
-                <li><strong>Offline test suite:</strong> 360 unit tests using offline stand-ins for OpenAI and ElevenLabs (zero API keys needed).</li>
-                <li><strong>Independent review:</strong> built under my direction with cross-model security and feature checks before merge.</li>
+                <li><strong>Built-in safety limits:</strong> approvals are never given by voice, slash commands are blocked, and the microphone only listens when clicked.</li>
+                <li><strong>Offline test suite:</strong> 360 automated tests using offline stand-ins for OpenAI and ElevenLabs—no API keys needed.</li>
+                <li><strong>Independent review:</strong> built under my direction, with a separate AI model checking security and features before every merge.</li>
               </ul>
               <div class="card-actions">
                 <button type="button" class="btn btn-primary" id="open-demo-card">Watch Demo (under 3 min)</button>
@@ -133,7 +133,7 @@
             <a class="btn btn-secondary" href="https://github.com/brobbeyp/automation-portfolio/blob/main/case-studies/agentic-build-workflow.md" target="_blank" rel="noopener noreferrer">Read Full Overview</a>
           </div>
           <p class="prose">
-            Rather than letting one AI write code and approve its own work on my machine, I run non-trivial builds inside isolated containers: I approve the plan first (with an extra pre-build spec review for risky work), Model A builds in isolation, automated tests run offline with no network access before review, and Model B audits both the code and tests read-only before I approve any merge.
+            Rather than letting one AI write code and approve its own work on my machine, I run major builds inside isolated containers. I approve the plan first—with an extra plan review for high-risk work—then one AI builds in isolation, automated tests run offline with no internet access, and a second AI checks both the code and tests without edit access before I approve any merge.
           </p>
           <div class="diagram-stack">
             <figure class="diagram-figure">
@@ -163,7 +163,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Python Tools</h2>
-          <p class="section-intro">Executable Python utilities with automated offline tests, input validation, and explicit safety limits.</p>
+          <p class="section-intro">Working Python tools with automated offline tests, input checks, and clear safety limits.</p>
         </div>
         <div class="card-grid" id="tools-grid"></div>
         <noscript>
@@ -176,7 +176,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Personal &amp; Reusable Skills</h2>
-          <p class="section-intro">Instruction-based assistant workflows designed around pre-flight checks, human approval checkpoints, and post-action verification.</p>
+          <p class="section-intro">Written assistant workflows built around checking access first, asking for human approval before acting, and verifying the result afterward.</p>
         </div>
         <div class="card-grid" id="skills-grid"></div>
         <noscript>
