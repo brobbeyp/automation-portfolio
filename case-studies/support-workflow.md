@@ -17,38 +17,7 @@ I have built four AI-assisted workflows that turn recurring Tier 2 support work 
 
 A Tier 2 analyst has to piece together ticket history, engineering fixes, release versions and installation evidence before saying anything to a client. That information sits in different places, and a closed fix does not mean the client has it installed.
 
-**AI prepares the work, and the analyst makes the decision**
-
-```mermaid
-%%{init: {'flowchart': {'nodeSpacing': 18, 'rankSpacing': 55, 'padding': 14, 'curve': 'basis'}}}%%
-flowchart LR
-    S["<b>Sources (Read-Only)</b><hr/>Jira tickets<br/>Confluence pages<br/>Teams maintenance posts"]
-
-    subgraph Workflows["AI-Assisted Workflows"]
-        direction TB
-        H["<b>Tier 2 Agent Helper</b><hr/>Plan &amp; draft a ticket"]
-        R["<b>Release &amp; Maintenance Checker</b><hr/>Find tickets ready to move"]
-        M["<b>Monthly Meeting Prep</b><hr/>Prepare for the client call"]
-        C["<b>Client Support List Update</b><hr/>Refresh weekly tracking"]
-    end
-
-    A["<b>Analyst (Human Control)</b><hr/>Reviews &amp; decides<br/>Posts &amp; updates"]
-
-    S --> H --> A
-    S --> R --> A
-    S --> M --> A
-    S --> C --> A
-
-    classDef source fill:#1e293b,stroke:#64748b,stroke-width:1.5px,color:#f8fafc
-    classDef workflow fill:#172554,stroke:#3b82f6,stroke-width:1.5px,color:#eff6ff
-    classDef analyst fill:#064e3b,stroke:#10b981,stroke-width:1.5px,color:#ecfdf5
-
-    class S source
-    class H,R,M,C workflow
-    class A analyst
-
-    style Workflows fill:transparent,stroke:#3b82f6,stroke-width:1px,stroke-dasharray:4 4
-```
+![Diagram: AI-Assisted Tier 2 Support Workflows showing Read-Only Sources feeding four AI-Assisted Workflows and the Analyst reviewing, deciding, and taking action](images/support-workflow.svg)
 
 ## Tier 2 agent helper
 
