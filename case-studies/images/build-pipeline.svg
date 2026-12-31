@@ -104,20 +104,20 @@
   <!-- Step 6: Offline Test Gate -->
   <rect x="262" y="296" width="206" height="148" rx="12" fill="#161E2B" stroke="#334155" stroke-width="1.25" />
   <text x="278" y="322" class="sans title">6. Offline Test Gate</text>
-  <text x="278" y="339" class="mono step-num">--network=none</text>
+  <text x="278" y="339" class="sans step-num">No Network Access</text>
   <line x1="278" y1="351" x2="452" y2="351" stroke="#263346" stroke-width="1" />
   <text x="278" y="373" class="sans body">Runs tests &amp; syntax checks</text>
-  <text x="278" y="392" class="sans body">with zero network access</text>
-  <text x="278" y="415" class="sans body">and zero credentials.</text>
+  <text x="278" y="392" class="sans body">with zero network access and</text>
+  <text x="278" y="411" class="sans body">zero credentials.</text>
 
   <!-- Step 7: Diff & Throwaway Export -->
   <rect x="492" y="296" width="206" height="148" rx="12" fill="#161E2B" stroke="#334155" stroke-width="1.25" />
   <text x="508" y="322" class="sans title">7. Diff &amp; Export</text>
-  <text x="508" y="339" class="sans step-num">Throwaway :ro container</text>
+  <text x="508" y="339" class="sans step-num">Read Only</text>
   <line x1="508" y1="351" x2="682" y2="351" stroke="#263346" stroke-width="1" />
   <text x="508" y="373" class="sans body">Surfaces any protected-file</text>
   <text x="508" y="392" class="sans body">changes in plain text.</text>
-  <text x="508" y="415" class="sans body">Exports branch; main untouched.</text>
+  <text x="508" y="411" class="sans body">Exports branch; main untouched.</text>
 
   <!-- Step 8: Human Review & Merge (Human Gate) -->
   <rect x="722" y="296" width="206" height="148" rx="12" fill="#11211C" stroke="#257A5E" stroke-width="1.5" />
