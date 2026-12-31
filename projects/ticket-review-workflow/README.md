@@ -48,6 +48,7 @@ Then `python session_07.py` writes `ticket_report.json`. It refuses to overwrite
 ## Known limits
 
 - Looking for one exact word is a learning exercise, not a real incident policy.
+- Empty messages are labeled invalid.
 - A matching quote does not prove the model's reasoning is right.
 - The checks do not fully enforce the policy's rule about follow-up questions.
 - Only one style of formatted JSON answer is supported.

@@ -636,17 +636,6 @@ h3 {
   .card-grid {
     grid-template-columns: 1fr;
   }
-
-  /* Keep diagram text readable on phones: scroll sideways instead of shrinking */
-  .diagram-figure {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-  }
-
-  .diagram-figure img {
-    width: 860px;
-    max-width: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
