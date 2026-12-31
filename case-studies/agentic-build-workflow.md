@@ -24,25 +24,25 @@ Everything lives in a local Git-backed Obsidian workspace paired with **Herdr** 
 
 ## 2. The Sandboxed `/build` Pipeline
 
-For non-trivial features and fixes, I run `/build` through a local orchestrator (`sandbox.py`) backed by an isolated WSL2 distro (`automount=false`, `interop=false`) and hardened Docker containers.
+For non-trivial features and fixes, I run `/build` through a local orchestrator (`sandbox.py`) backed by an isolated WSL2 distro and hardened Docker containers.
 
 ![Diagram: Sandboxed /build Pipeline showing all 8 stages from Plan and Spec through Isolated Copy, Build, Offline Test Gate, Adversarial Review, Fix and Recheck, Inspect and Export, and Human Merge](../docs/assets/build-pipeline.svg)
 
 ### Why each separation matters
-- **Offline test gate before review (`--network=none`):** All automated checks run inside a single offline container with zero internet access and zero credentials *before* spending reviewer usage. Verified test results are passed into the review, and any fix must pass a fresh offline gate before export or merge.
-- **Different models for building vs. reviewing:** By default, Antigravity builds and fixes while Claude Opus reviews read-only (and roles can swap when quotas are tight). A separate model catches assumptions the builder missed.
-- **Read-only code and test audit (`:ro`):** Because the builder writes both the code and its tests, the reviewer cannot edit files and explicitly audits the tests against the spec—checking for missing edge cases, weakened tests, or false positives while skipping pure style nitpicks.
-- **Risk tiers & right-sized effort:** Small edits skip `/build` (`Tiny`); standard features use balanced effort and surface minor low-severity notes directly to me without unnecessary auto-fix loops (`Normal`); security, concurrency, or multi-file work adds an independent pre-build spec review and high-effort scrutiny throughout (`Risky`).
-- **No unapproved execution on the host:** Agent-written code is never run on Windows or merged into `main` until the review and offline gate pass on the exact commit and I explicitly say yes.
+- **Automated tests run offline before review:** Every check runs inside an offline container with no internet access and no saved credentials before a second AI reviews the code. The reviewer sees the verified test results up front, and any follow-up fix must pass a fresh offline test run before the branch can be exported or merged.
+- **Different AI models for building and reviewing:** By default, Antigravity builds and fixes while Claude Opus reviews without edit access (and the roles can swap when usage limits are tight). A separate model catches assumptions the first one missed.
+- **Read-only code and test review:** Because the builder writes both the code and its tests, the reviewer cannot change any files and checks the tests against the original plan—looking for missing edge cases, weakened tests, or false confidence while ignoring minor style nitpicks.
+- **Right-sized effort by risk:** Small edits skip the full pipeline. Standard features use balanced effort and bring minor notes straight to me instead of running extra fix rounds. High-risk work—like security, concurrency, or multi-file changes—adds an independent plan review before any code is written and uses deeper review throughout.
+- **Nothing runs on my machine without approval:** Agent-written code is never run on Windows or merged into `main` until the review and offline tests pass on the exact commit and I explicitly approve it.
 
 ---
 
 ## 3. What This Process Has Caught in Practice
 
-- **Workspace Voice — agent switching & End call button:** Antigravity built the feature; Claude Opus's read-only review caught 3 real edge cases—including a stale control file after a crash that would have left a stuck **End call** button on every pane, and a status race when turning agent voice off while a call was already stopping. All three were fixed, rechecked with zero findings, and verified across 360 automated tests plus live manual testing.
-- **Workspace Voice — API key check:** An early spec review caught that a proposed key test could report "key works" when it didn't—fixed before a single line of code was written.
-- **Git Commit Timeline:** After an initial review, I requested one more check on a revert feature; the second reviewer found two ways a revert could overwrite unsaved work, so we chose to refuse unsafe reverts altogether.
-- **Benchmarking & mutation-testing the `/build` orchestrator itself:** Moving the offline test gate ahead of review, caching subscription checks, and right-sizing build effort cut end-to-end build time by 42% and halved Docker container launches on a controlled A/B test (`Page Reader`) while producing a cleaner first pass (`No findings.`, 8 red-to-green tests). A follow-up cross-model mutation review broke 14 safety checks one at a time in a scratch copy and drove the orchestrator's offline test suite to 28 unit tests catching every simulated gate, export, and merge bypass.
+- **Workspace Voice — agent switching & End call button:** Antigravity built the feature, and Claude Opus's read-only review caught three real edge cases—including a leftover control file after a crash that could have left a stuck **End call** button on every pane, and a timing issue when turning voice off while a call was already ending. All three were fixed, rechecked with zero issues, and verified with 360 automated tests plus live manual testing.
+- **Workspace Voice — API key check:** An early plan review caught that a proposed key test could report "key works" when it did not—fixed before a single line of code was written.
+- **Git Commit Timeline:** After an initial review, I asked for one more check on a revert feature. The second reviewer found two ways a revert could overwrite unsaved work, so we chose to block unsafe reverts altogether.
+- **Improving the `/build` pipeline itself:** Moving offline tests ahead of review, reusing verified logins, and matching model effort to task risk cut total build time by 42% and halved container launches in a side-by-side test on Page Reader, while producing a cleaner first pass with 8 verified tests and zero review findings. A follow-up review by a second AI tested 14 deliberate safety-check removals in a scratch copy and expanded the pipeline's offline test suite to 28 unit tests that catch every simulated test-gate, export, and merge bypass.
 
 ---
 

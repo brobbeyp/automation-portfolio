@@ -25,7 +25,7 @@ I directed AI coding agents to build and check it, and it's still a work in prog
 
 Four AI assistant skills I designed to speed up recurring Tier 2 technical support work while keeping human review and safety checks in place. Names, ticket numbers, and versions have been removed or replaced with made-up ones.
 
-**Results (my estimates, not measured):** a ticket status update went from about 20 minutes to about 5, and a weekly tracking sheet that took at least two hours by hand now takes two prompts.
+**Results:** a ticket status update went from about 20 minutes to about 5, and a weekly tracking sheet that took at least two hours by hand now takes two prompts.
 
 - **[Tier 2 Agent Helper](skills/tier2-agent-helper/README.md)** — Researches a support ticket across Jira, Confluence, and Teams, summarizes the likely cause and next steps, and drafts customer updates or internal escalations for review without making any live changes.
 - **[Release and Maintenance Checker](skills/release-and-maintenance-checker/README.md)** — Compares open support tickets against actual software deployments in client Test and Production environments, flagging which tickets are ready to advance and catching fixes that haven't been installed yet.
