@@ -17,7 +17,7 @@ I have built four AI-assisted workflows that turn recurring Tier 2 support work 
 
 A Tier 2 analyst has to piece together ticket history, engineering fixes, release versions and installation evidence before saying anything to a client. That information sits in different places, and a closed fix does not mean the client has it installed.
 
-![Diagram: AI-Assisted Tier 2 Support Workflows showing Read-Only Sources feeding four AI-Assisted Workflows and the Analyst reviewing, deciding, and taking action](images/support-workflow.svg)
+![Diagram: AI-Assisted Tier 2 Support Workflows showing Read-Only Sources feeding four AI-Assisted Workflows and the Analyst reviewing, deciding, and taking action](../docs/assets/support-workflow.svg)
 
 ## Tier 2 agent helper
 

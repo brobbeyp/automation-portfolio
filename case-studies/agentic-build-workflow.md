@@ -12,7 +12,7 @@ I use multiple AI coding agents side by side—primarily Claude Code and Google 
 
 Everything lives in a local Git-backed Obsidian workspace paired with **Herdr** (a multi-pane terminal app for running agents side by side) and **Workspace Voice** (a voice layer I directed agents to build so I can talk through plans faster than typing).
 
-![Diagram: Workspace and Agent Architecture showing Human decision owner, Local Windows Workspace, and Sandboxed /build in WSL2 and Docker](images/workspace-architecture.svg)
+![Diagram: Workspace and Agent Architecture showing Human decision owner, Local Windows Workspace, and Sandboxed /build in WSL2 and Docker](../docs/assets/workspace-architecture.svg)
 
 ### Core Workspace Guardrails (`AGENTS.md`)
 - **Truthfulness first:** agents separate what they verified, what I reported, and what they are guessing.
@@ -26,7 +26,7 @@ Everything lives in a local Git-backed Obsidian workspace paired with **Herdr** 
 
 For non-trivial features and fixes, I run `/build` through a local orchestrator (`sandbox.py`) backed by an isolated WSL2 distro (`automount=false`, `interop=false`) and hardened Docker containers.
 
-![Diagram: Sandboxed /build Pipeline showing all 8 stages from Plan and Spec through Isolated Copy, Build Container, Cross-Model Read-Only Review, Fix and Recheck, Offline Test Gate, Diff and Export, and Human Merge](images/build-pipeline.svg)
+![Diagram: Sandboxed /build Pipeline showing all 8 stages from Plan and Spec through Isolated Copy, Build Container, Cross-Model Read-Only Review, Fix and Recheck, Offline Test Gate, Diff and Export, and Human Merge](../docs/assets/build-pipeline.svg)
 
 ### Why each separation matters
 - **Different models for building vs. reviewing:** By default, Antigravity builds and fixes while Claude Opus reviews read-only (and roles can swap when quotas are tight). A separate model catches assumptions the builder missed.

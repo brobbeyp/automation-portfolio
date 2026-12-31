@@ -1,0 +1,54 @@
+{
+  "tools": [
+    {
+      "title": "Job Finder",
+      "tags": "Python · Public APIs · Data Validation · Testing",
+      "summary": "A command-line tool that reads employers' own job feeds across four hiring systems and sorts openings against a personal profile—explaining each decision with a quote and flagging unclear postings for human review.",
+      "note": "AI-built under my direction",
+      "href": "https://github.com/brobbeyp/automation-portfolio/blob/main/projects/job-finder/README.md",
+      "linkLabel": "Explore project"
+    },
+    {
+      "title": "Page Reader",
+      "tags": "Python · MCP · Web Safety · Testing",
+      "summary": "A read-only tool that gives AI agents the text of public web pages while blocking private network access, stripping hidden text, and marking page content as data rather than instructions to guard against prompt injection.",
+      "note": "AI-built under my direction",
+      "href": "https://github.com/brobbeyp/automation-portfolio/blob/main/projects/page-reader/README.md",
+      "linkLabel": "Explore project"
+    },
+    {
+      "title": "Ticket Review Workflow",
+      "tags": "Python · APIs · JSON · Testing · OpenAI",
+      "summary": "Converts API data into validated support tickets and requests an AI review with an evidence quote and follow-up question. Includes input validation, error handling, response parsing, and offline tests.",
+      "note": "Learning project",
+      "href": "https://github.com/brobbeyp/automation-portfolio/blob/main/projects/ticket-review-workflow/README.md",
+      "linkLabel": "Explore code & guide"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Authenticated Web Workflow",
+      "tags": "Reusable Workflow · Privacy · Verification",
+      "summary": "A reusable foundation for assistant tasks on signed-in websites: confirms access, gathers preferences, proposes a plan for approval, and verifies results without mixing personal data into site rules.",
+      "note": "Instruction skill",
+      "href": "https://github.com/brobbeyp/automation-portfolio/blob/main/skills/authenticated-web-workflow/README.md",
+      "linkLabel": "Read overview"
+    },
+    {
+      "title": "CookUnity Meal Planner",
+      "tags": "Personalization · Browser Workflows · Feedback",
+      "summary": "Built on the authenticated web workflow to pick weekly meals from a rotating menu, combining confirmed feedback with order history, handling surcharges and cart conflicts, and verifying the cart before checkout.",
+      "note": "Instruction skill",
+      "href": "https://github.com/brobbeyp/automation-portfolio/blob/main/skills/cookunity-meal-planner/README.md",
+      "linkLabel": "Read overview"
+    },
+    {
+      "title": "Game Screen Observer",
+      "tags": "Computer Use · Visual Context · Guardrails",
+      "summary": "Provides brief, spoiler-safe commentary from individual screenshots while the player stays in control—checking that captures show the right window, limiting retries, and stopping cleanly on failure.",
+      "note": "Instruction skill",
+      "href": "https://github.com/brobbeyp/automation-portfolio/blob/main/skills/game-screen-observer/README.md",
+      "linkLabel": "Read overview"
+    }
+  ]
+}

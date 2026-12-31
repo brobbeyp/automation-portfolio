@@ -1,6 +1,8 @@
 # Automation & AI Workflow Portfolio
 ### Peter Brobbey
 
+**[View the live portfolio site →](https://brobbeyp.github.io/automation-portfolio/)**
+
 This portfolio collects projects from my work with Python, API integration, and practical AI workflows—including a voice-driven software planning app, Tier 2 technical support utilities, and tested command-line tools.
 
 The common thread is reliability: checking the information going in, keeping a human in the loop before actions are taken, and verifying the result.

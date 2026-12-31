@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peter Brobbey — Automation &amp; AI Workflow Portfolio</title>
+  <meta name="description" content="Python tools, Tier 2 technical support workflows, and sandboxed multi-agent engineering by Peter Brobbey.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Peter Brobbey</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#featured">Featured</a>
+        <a href="#tools">Python Tools</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-subtle" href="https://github.com/brobbeyp/automation-portfolio" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button type="button" class="btn btn-subtle" id="contact-email-btn" aria-label="Open email client to contact Peter">Email</button>
+        <button type="button" class="btn btn-subtle" id="copy-email-btn" aria-label="Copy contact email address">Copy email</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-inner">
+        <h1>Automation &amp; AI Workflow Portfolio</h1>
+        <p class="lead">
+          Python utilities, Tier 2 technical support workflows, and a sandboxed multi-agent build process.
+          The common thread is reliability: checking inputs, keeping a human in the loop before actions are taken, and verifying results.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="open-demo-hero">Watch Workspace Voice Demo</button>
+          <a class="btn btn-secondary" href="https://github.com/brobbeyp/automation-portfolio" target="_blank" rel="noopener noreferrer">Browse Repository on GitHub</a>
+        </div>
+        <p class="contact-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="featured" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Featured Work</h2>
+          <p class="section-intro">Three projects that best show how I design, test, and keep human oversight over AI-assisted tools.</p>
+        </div>
+
+        <!-- Featured 1: Workspace Voice -->
+        <article class="feature-block">
+          <div class="feature-grid">
+            <div class="feature-copy">
+              <h3>Workspace Voice</h3>
+              <p class="meta-tags">Python · Speech APIs · AI Coding Agents · Security · 360 Automated Tests</p>
+              <p>
+                A Windows desktop app for planning software by talking to AI coding agents. I click one button in my terminal workspace, describe what I want, and hear the agent's reply in a custom voice.
+              </p>
+              <p>
+                What I say shapes a written plan that I review before any build starts. Approvals and slash commands are never executed by voice, API keys are encrypted for Windows, and switching agents automatically stops any active live call.
+              </p>
+              <ul class="key-points">
+                <li><strong>Human-in-the-loop safety:</strong> no approvals by voice, command prefixes stripped, microphone limited between clicks.</li>
+                <li><strong>Offline test suite:</strong> 360 unit tests using offline stand-ins for OpenAI and ElevenLabs (zero API keys needed).</li>
+                <li><strong>Independent review:</strong> built under my direction with cross-model security and feature checks before merge.</li>
+              </ul>
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary" id="open-demo-card">Watch Demo (under 3 min)</button>
+                <a class="btn btn-secondary" href="https://github.com/brobbeyp/automation-portfolio/blob/main/projects/workspace-voice/README.md" target="_blank" rel="noopener noreferrer">Explore Project &amp; Code</a>
+              </div>
+            </div>
+            <figure class="feature-media">
+              <img src="assets/workspace-voice-window.png" alt="The Workspace Voice Windows application showing a live conversation with a coding agent, voice selector, and status controls." width="960" height="640" loading="lazy">
+              <figcaption>The Workspace Voice window during a sample planning conversation.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Featured 2: Support Operations Skills -->
+        <article class="feature-block">
+          <div class="feature-header-row">
+            <div>
+              <h3>Tier 2 Support Operations Skills</h3>
+              <p class="meta-tags">Technical Support · Workflow Automation · Release Tracking · Spreadsheet Reporting</p>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/brobbeyp/automation-portfolio/blob/main/case-studies/support-workflow.md" target="_blank" rel="noopener noreferrer">Read Full Case Study</a>
+          </div>
+          <p class="prose">
+            Four AI assistant skills I designed to speed up recurring Tier 2 technical support work while keeping human review and read-only safety checks in place. Names, ticket numbers, and versions have been redacted for this portfolio.
+          </p>
+          <p class="callout">
+            <strong>Results (my estimates, not measured):</strong> a ticket status update went from about 20 minutes to about 5, and a weekly tracking sheet that took at least two hours by hand now takes two prompts.
+          </p>
+          <figure class="diagram-figure">
+            <img src="assets/support-workflow.svg" alt="Diagram of AI-Assisted Tier 2 Support Workflows: read-only Sources feed four workflows and the Analyst reviews, decides, and posts all updates." width="960" height="440" loading="lazy">
+          </figure>
+          <div class="sub-grid">
+            <a class="sub-card" href="https://github.com/brobbeyp/automation-portfolio/blob/main/skills/tier2-agent-helper/README.md" target="_blank" rel="noopener noreferrer">
+              <span class="sub-card-title">Tier 2 Agent Helper</span>
+              <span class="sub-card-desc">Researches Jira, Confluence, and Teams, summarizes likely cause and next steps, and drafts updates without making live changes.</span>
+            </a>
+            <a class="sub-card" href="https://github.com/brobbeyp/automation-portfolio/blob/main/skills/release-and-maintenance-checker/README.md" target="_blank" rel="noopener noreferrer">
+              <span class="sub-card-title">Release &amp; Maintenance Checker</span>
+              <span class="sub-card-desc">Compares open tickets against verified Test and Production deployments to flag tickets ready to advance.</span>
+            </a>
+            <a class="sub-card" href="https://github.com/brobbeyp/automation-portfolio/blob/main/skills/monthly-meeting-prep/README.md" target="_blank" rel="noopener noreferrer">
+              <span class="sub-card-title">Monthly Client Meeting Prep</span>
+              <span class="sub-card-desc">Builds a client call brief covering installed versions, priority issues, pending fixes, and unanswered contact questions.</span>
+            </a>
+            <a class="sub-card" href="https://github.com/brobbeyp/automation-portfolio/blob/main/skills/client-support-list-updater/README.md" target="_blank" rel="noopener noreferrer">
+              <span class="sub-card-title">Client Support List Updater</span>
+              <span class="sub-card-desc">Refreshes a weekly Excel tracker from Jira, preserves prior notes as cell comments, and verifies writes.</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Featured 3: Agentic Coding & /build Pipeline -->
+        <article class="feature-block">
+          <div class="feature-header-row">
+            <div>
+              <h3>How I Use Agentic Coding (`/build` Workflow)</h3>
+              <p class="meta-tags">Multi-Agent Orchestration · Docker Sandboxing · Adversarial Review · Offline Test Gates</p>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/brobbeyp/automation-portfolio/blob/main/case-studies/agentic-build-workflow.md" target="_blank" rel="noopener noreferrer">Read Full Overview</a>
+          </div>
+          <p class="prose">
+            Rather than letting one AI write code and approve its own work on my machine, I run non-trivial builds inside isolated containers: I approve the plan first, Model A builds in isolation, Model B challenges the code read-only, and automated tests run offline with no network access before I approve any merge.
+          </p>
+          <div class="diagram-stack">
+            <figure class="diagram-figure">
+              <img src="assets/workspace-architecture.svg" alt="Diagram of Workspace and Agent Architecture showing Human decision owner, Local Windows Workspace, Sandboxed /build in Isolated Docker Containers, and the Review and Test Report return loop." width="1020" height="494" loading="lazy">
+            </figure>
+            <figure class="diagram-figure">
+              <img src="assets/build-pipeline.svg" alt="Diagram of Sandboxed /build Pipeline showing all 8 stages from Plan and Spec through Isolated Copy, Build, Adversarial Review, Fix and Recheck, Offline Test Gate, Inspect and Export, and Human Merge." width="960" height="476" loading="lazy">
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Python Tools</h2>
+          <p class="section-intro">Executable Python utilities with automated offline tests, input validation, and explicit safety limits.</p>
+        </div>
+        <div class="card-grid" id="tools-grid"></div>
+        <noscript>
+          <p class="noscript-note">Enable JavaScript to load the project cards, or browse all Python tools directly on <a href="https://github.com/brobbeyp/automation-portfolio/tree/main/projects">GitHub</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Personal &amp; Reusable Skills</h2>
+          <p class="section-intro">Instruction-based assistant workflows designed around pre-flight checks, human approval checkpoints, and post-action verification.</p>
+        </div>
+        <div class="card-grid" id="skills-grid"></div>
+        <noscript>
+          <p class="noscript-note">Enable JavaScript to load the skill cards, or browse all skills directly on <a href="https://github.com/brobbeyp/automation-portfolio/tree/main/skills">GitHub</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section id="about" class="section section-about">
+      <div class="container">
+        <div class="about-box">
+          <h2>About This Portfolio</h2>
+          <p class="prose">
+            Workspace Voice, Job Finder, Page Reader, and the Ticket Review Workflow contain executable Python with automated tests. AI coding agents wrote the code for Workspace Voice, Job Finder, and Page Reader under my direction—I set the scope and safety rules, reviewed findings, tested features by hand, and approved every merge.
+          </p>
+          <p class="prose">
+            The custom skills are written instructions that guide an assistant with compatible tools; they are not standalone applications. Each project documents its own limits, and inclusion here does not imply production readiness.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Peter Brobbey · Hosted on GitHub Pages</p>
+      <div class="footer-links">
+        <a href="https://github.com/brobbeyp/automation-portfolio" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <button type="button" class="link-btn" id="footer-copy-email">Copy contact email</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+    <div class="dialog-header">
+      <h2 id="demo-dialog-title">Workspace Voice Demo (Uncut)</h2>
+      <button type="button" class="btn btn-subtle" id="close-demo-btn" aria-label="Close demo video">Close</button>
+    </div>
+    <p class="dialog-caption">Under 3 minutes, uncut. Real response times describing a feature out loud, answering two clarifying questions by voice, and reviewing the written plan.</p>
+    <div class="video-wrap">
+      <video id="demo-video" controls preload="none" poster="assets/workspace-voice-window.png">
+        <source src="https://github.com/user-attachments/assets/336ce9e2-b950-473b-9f31-12c49906a7ff" type="video/mp4">
+        Your browser could not play this video inline.
+      </video>
+    </div>
+    <div class="dialog-footer">
+      <a href="https://github.com/brobbeyp/automation-portfolio/blob/main/projects/workspace-voice/docs/demo.mp4" target="_blank" rel="noopener noreferrer">Open demo.mp4 on GitHub</a>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
