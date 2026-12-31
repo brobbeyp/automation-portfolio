@@ -1,19 +1,22 @@
 # Ticket Review Workflow
 
-A Python project exploring how software and AI can help review support incidents. It combines a conventional data-processing path with a model-assisted review path, making it possible to compare simple classification rules with recommendations generated from an incident description.
+A Python learning project that explores how software and AI can help review support incidents. It has two separate paths, so simple rules can be compared with recommendations from an AI model.
 
-The work includes adapting API responses into ticket records, validating input, handling failures, parsing model output, and checking that supporting evidence appears in the original message. Assertion scripts exercise the individual pieces and the ticket-processing pipeline.
+**What this demonstrates:** connecting Python functions into a workflow, using an AI API, and checking data each time it passes from one part to the next. The project uses fictional incidents and a simplified policy.
 
-**What this demonstrates:** connecting Python functions into a workflow, integrating an AI API, and checking data at the boundaries between components. The project uses fictional incidents and a simplified policy as a learning environment.
+## How it works
 
-## Implementation overview
+![Diagram: two ways to review a support ticket. Path 1 uses Python rules to read API data, build a ticket, check it, and label it. Path 2 asks an AI model, reads the answer, checks that its evidence is an exact quote, and shows the review.](../../docs/assets/ticket-review-flow.svg)
 
-Educational Python work using fictional incidents:
+| Part | File |
+|---|---|
+| Confirms an API response is JSON | `content_type_check.py` |
+| Turns an API record into a ticket | `post_adapter.py` |
+| Checks ticket fields and repeated IDs, then labels each ticket | `session_07.py` |
+| Asks the model for a review and reads its answer | `review_workflow.py` |
+| Checks the recommendation and the quoted evidence | `review_validator.py` |
 
-1. API response -> check JSON media type -> adapt post to ticket -> validate fields and IDs -> classify message.
-2. Incident -> model request -> remove supported JSON fence -> parse JSON -> validate recommendation and exact evidence quote -> display review.
-
-post_adapter.py maps integer IDs and string bodies, rejecting booleans as IDs. content_type_check.py normalizes the JSON media type. session_07.py validates ticket structure and unique IDs, then classifies the exact word outage. review_workflow.py makes a model request with timeout and no automatic retries, parses the output, and calls review_validator.py to check fields, recommendation, and quoted evidence.
+The live AI request has a time limit and no automatic retries.
 
 ## Setup and checks
 
@@ -24,29 +27,35 @@ Verified on Python 3.13.5. From this directory:
     python -m pip install -r requirements.txt
     python run_checks.py
 
-The runner executes existing assertion scripts directly; it makes no model requests and fetches no web pages. Seven checks need only the standard library. The parsing check needs the OpenAI dependency because of its module import.
+The checks make no AI requests and fetch no web pages. Seven of the eight need only the standard library. The parsing check also needs the OpenAI package, because the module it tests imports it.
 
 ## Optional demonstrations
 
-Running python http_practice.py fetches a public sample API. This was not run for the export.
+**AI review, offline.** `python review_workflow.py` runs with a fixed sample answer.
 
-To run session_07.py, create fictional tickets.json data:
+**AI review, live.** In `run_review`, set `text = request_review_text(message, load_review_prompt())` to send real requests to an OpenAI model. Set `OPENAI_API_KEY` privately in your environment, and check the model and its cost first. No paid requests were run for this portfolio copy.
+
+**Ticket labels.** Create a `tickets.json` file with fictional tickets:
 
     [{"id":"DEMO-1","message":"Network outage"}]
 
-Running python session_07.py creates ticket_report.json and refuses to overwrite an existing report.
+Then `python session_07.py` writes `ticket_report.json`. It refuses to overwrite an existing report.
 
-Running python review_workflow.py runs a fixed offline simulation. Setting `text = request_review_text(message, load_review_prompt())` in run_review runs a live mode with a call to an OpenAI model with real API requests. Configure OPENAI_API_KEY privately in the environment and review the configured model/cost before use. No paid requests were run for this export.
+**Public sample API.** `python http_practice.py` fetches one record from a public test service. It was not run for this portfolio copy.
 
-test_review_evaluation.py is a demonstration with a deliberately failing stub, not a passing regression test. It is excluded from the runner and may print ERROR or FAIL by design.
+**A test that fails on purpose.** `test_review_evaluation.py` shows how wrong answers are reported. It may print ERROR or FAIL by design, so `run_checks.py` leaves it out.
 
 ## Known limits
 
-Exact-word classification is a learning exercise, not a production incident policy. Empty messages produce an invalid classification. Substring evidence matching does not prove correct reasoning. The validator does not fully enforce the prompt's follow-up-question rule. JSON-fence handling supports a narrow format. No deployment or production-readiness claim is made.
+- Looking for one exact word is a learning exercise, not a real incident policy.
+- A matching quote does not prove the model's reasoning is right.
+- The checks do not fully enforce the policy's rule about follow-up questions.
+- Only one style of formatted JSON answer is supported.
+- It has not been deployed and is not meant for production use.
 
-Source files are unchanged. The runner, dependency note, and portfolio documentation were added for this export.
+The Python source files are unchanged from my learning project. The check runner, dependency list, and this README were added for the portfolio.
 
-## Run Guides
+## More detail
 
-[Review workflow and Evaluator instructions](EVALUATOR_RUN.md)
-[Source-honesty grader instructions](SOURCE_HONESTY_RUN.md)
+- [Review workflow and evaluator instructions](EVALUATOR_RUN.md)
+- [Source-honesty grader instructions](SOURCE_HONESTY_RUN.md)

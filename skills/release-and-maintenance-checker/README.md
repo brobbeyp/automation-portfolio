@@ -1,11 +1,15 @@
 # Release and Maintenance Checker
 
-A read-only support utility skill that reconciles a support analyst's open Jira tickets against verified environment installations across Microsoft Teams, Confluence release-planning pages, and DevOps upgrade tickets.
+An AI assistant skill that checks which open support tickets are ready to move forward, based on what is actually installed in each client's Test and Production environments. It only reads and reports: I make every status change.
 
-Instead of relying on memory or simple version comparisons, the skill verifies connector access up front, pulls deployment validation posts from the maintenance channel as the source of truth, runs a branch-aware Python matching script (handling backported hotfixes and release dates), and outputs actionable status-transition tables without making any writes.
+## What it does
+- **Access check first:** confirms who is running it and that Jira, Confluence, and Teams can be read before doing any work.
+- **One source of truth:** treats posts in the Teams maintenance channel as the record of what is installed, and notes when other sources disagree.
+- **Careful version matching:** uses a short Python script to compare fixes with installed versions, because a higher version number does not always contain an earlier fix.
+- **Clear result:** lists the tickets ready to change status, with the evidence for each, and marks unclear cases for a human check.
 
-**What this demonstrates:** pre-flight identity and permission checks, multi-source reconciliation with an explicit source-of-truth hierarchy, script-assisted branch/version matching instead of error-prone visual inspection, and safe scheduled-run reporting.
+**What this demonstrates:** checking access up front, resolving conflicts between sources, using code where judging by eye is error-prone, and reporting safely on a schedule.
 
-**What's been changed:** this is a redacted copy of a skill I use at work. Organization, client and product names, account and page IDs, ticket numbers, versions and dates have been removed or replaced with made-up ones. The checking steps and status rules are still shown, because they are the main part of the design.
+*Note: This is a redacted copy of a skill I use at work. Organization, client, and product names, account and page IDs, ticket numbers, versions, and dates have been removed or replaced with made-up ones. The checking steps and status rules are still shown, because they are the main part of the design.*
 
-[Read the skill](SKILL.md)
+[Read the full skill](SKILL.md) · [See how I use it](../../case-studies/support-workflow.md#release-and-maintenance-checker)

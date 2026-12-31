@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/336ce9e2-b950-473b-9f31-12c49906a7ff
 
 If the player doesn't load, [open the video file](docs/demo.mp4).
 
-![The Workspace Voice window during a sample conversation with a coding agent](docs/window.png)
+<img src="docs/window.png" alt="The Workspace Voice window during a sample conversation with a coding agent" width="640">
 
 *Sample conversation.*
 
@@ -31,18 +31,9 @@ It works with Claude Code, Antigravity CLI, Codex CLI and Gemini CLI.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    You -- speech --> App[Workspace Voice]
-    App -- recording --> STT[OpenAI transcription]
-    STT -- text --> App
-    App -- typed message --> Agent[Chosen agent in Herdr]
-    Agent -- reply, through a hook --> App
-    App -- reply text --> TTS[ElevenLabs]
-    TTS -- audio --> You
-```
+![Diagram: planning software by voice, as a loop. I speak, OpenAI turns the recording into text, the text is typed into the agent I chose, the agent replies, ElevenLabs reads the reply aloud, and I answer or review the written plan.](../../docs/assets/workspace-voice-flow.svg)
 
-Live chat uses OpenAI's Realtime API to listen and answer, and ElevenLabs to speak. The app is Python, with a small web page as its window.
+The diagram shows talking to a coding agent. Live chat works differently: it uses OpenAI's Realtime API to listen and answer, and ElevenLabs to speak. The app is Python, with a small web page as its window.
 
 | Part | Files |
 |---|---|

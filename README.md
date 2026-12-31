@@ -37,9 +37,9 @@ For how I use these workflows day to day, see the **[Support Workflow Case Study
 ### How I Use Agentic Coding (`/build` Workflow)
 **Multi-Agent Orchestration · Docker Sandboxing · Cross-Model Review · Offline Test Gates**
 
-An architecture overview of how I run AI coding agents safely across my workspace—combining an Obsidian + Herdr hub with a WSL2 Docker `/build` pipeline where one model builds, a second model reviews read-only, and an offline `--network=none` gate runs before I approve a merge.
+How I run AI coding agents safely. I approve the plan, one model builds in an isolated container, a different model reviews the code without being able to edit it, and the tests run with no internet access before I approve a merge.
 
-[Read the architecture overview & diagrams →](case-studies/agentic-build-workflow.md)
+[Read the overview and see the diagrams →](case-studies/agentic-build-workflow.md)
 
 ## Python Tools
 

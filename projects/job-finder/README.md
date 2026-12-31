@@ -6,20 +6,17 @@ The tool reads four hiring systems directly (Greenhouse, Ashby, Lever, and Workd
 
 **What this demonstrates:** turning a real problem into a scoped tool, handling inconsistent data from several APIs, and reporting uncertainty honestly. It uses only the Python standard library.
 
+## How it works
+
+![Diagram: Job Finder reads employers' own job feeds, pulls out pay, location, and experience, compares each job with my profile, and sorts it into Match, Review, or Rejected.](../../docs/assets/job-finder-flow.svg)
+
+It pauses between requests to services that limit them, and the results name any source that failed or was only partly read. It never applies, signs in, or sends personal data.
+
 ## How it was built
 
 I directed AI coding agents, which wrote the code. I named the problem, approved the build and the merge, and shaped the features: for example, I asked for jobs outside my main goal to be labeled for review instead of hidden.
 
 One agent built the first version, a separate agent checked it, and another fixed the findings. The checker tested made-up postings and found confident wrong answers, such as "Toronto, CA" read as California and "Hybrid Cloud Engineer" rejected as a hybrid job. It reported 17 problems; the fixes and new tests followed, with one known gap listed below. The labels were added afterward without a separate check.
-
-## Implementation overview
-
-1. Read each company's public feed, with pauses for services that limit requests.
-2. Pull out pay, location, and experience, keeping the text each came from.
-3. Compare the job with the profile and record every reason.
-4. Show the results, along with any source that failed or was only partly read.
-
-It never applies, signs in, or sends personal data.
 
 ## Setup and checks
 

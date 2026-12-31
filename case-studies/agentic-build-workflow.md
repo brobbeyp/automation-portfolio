@@ -26,7 +26,7 @@ Everything lives in a local Git-backed Obsidian workspace paired with **Herdr** 
 
 For non-trivial features and fixes, I run `/build` through a local orchestrator (`sandbox.py`) backed by an isolated WSL2 distro (`automount=false`, `interop=false`) and hardened Docker containers.
 
-![Diagram: Sandboxed /build Pipeline showing all 8 stages from Plan and Spec through Isolated Copy, Build Container, Cross-Model Read-Only Review, Fix and Recheck, Offline Test Gate, Diff and Export, and Human Merge](../docs/assets/build-pipeline.svg)
+![Diagram: Sandboxed /build Pipeline showing all 8 stages from Plan and Spec through Isolated Copy, Build, Adversarial Review, Fix and Recheck, Offline Test Gate, Inspect and Export, and Human Merge](../docs/assets/build-pipeline.svg)
 
 ### Why each separation matters
 - **Different models for building vs. reviewing:** By default, Antigravity builds and fixes while Claude Opus reviews read-only (and roles can swap when quotas are tight). A separate model catches assumptions the builder missed.

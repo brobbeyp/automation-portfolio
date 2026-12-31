@@ -35,7 +35,7 @@
   <!-- Card 1: Human (Left) -->
   <rect x="28" y="148" width="204" height="156" rx="12" fill="#11211C" stroke="#257A5E" stroke-width="1.5" />
   <text x="46" y="176" class="sans title">Human</text>
-  <text x="46" y="194" class="sans subhead" fill="#6EE7B7">Decision Owner</text>
+  <text x="46" y="194" class="sans subhead" style="fill:#6EE7B7">Decision Owner</text>
   <line x1="46" y1="208" x2="214" y2="208" stroke="#1E4B3C" stroke-width="1" />
   <text x="46" y="231" class="sans body">Sets goals and safety limits</text>
   <text x="46" y="252" class="sans body">Approves plans and merges</text>
@@ -57,12 +57,12 @@
   <rect x="292" y="278" width="364" height="66" rx="10" fill="#161E2B" stroke="#2B394F" stroke-width="1" />
   <text x="308" y="302" class="sans title">Lead Agent</text>
   <line x1="308" y1="312" x2="640" y2="312" stroke="#263346" stroke-width="1" />
-  <text x="308" y="331" class="sans body">Plans with me and runs builds · Never merges or pushes unasked</text>
+  <text x="308" y="331" class="sans body">Plans with me, runs builds · Never merges or pushes unasked</text>
 
   <!-- Card 3: Sandboxed /build (Right) -->
   <rect x="784" y="148" width="208" height="156" rx="12" fill="#121C2E" stroke="#356AC3" stroke-width="1.5" />
   <text x="802" y="176" class="sans title">Sandboxed /build</text>
-  <text x="802" y="194" class="sans subhead" fill="#93C5FD">Isolated Docker Containers</text>
+  <text x="802" y="194" class="sans subhead" style="fill:#93C5FD">Isolated Docker Containers</text>
   <line x1="802" y1="208" x2="974" y2="208" stroke="#223A63" stroke-width="1" />
   <text x="802" y="231" class="sans body">Builds code in isolation</text>
   <text x="802" y="252" class="sans body">Adversarial review (Model B)</text>
@@ -76,7 +76,7 @@
   <path d="M 656 308 L 781 226" fill="none" stroke="#4B8BF5" stroke-width="1.5" marker-end="url(#arrow-blue)" />
   <g transform="translate(729, 285) rotate(-33)">
     <rect x="-48" y="-11" width="96" height="22" rx="11" fill="#0D1117" stroke="#223A63" stroke-width="1" />
-    <text x="0" y="4" text-anchor="middle" class="sans edge-label" fill="#93C5FD">Approved plan</text>
+    <text x="0" y="4" text-anchor="middle" class="sans edge-label" style="fill:#93C5FD">Approved plan</text>
   </g>
 
   <!-- Sandboxed /build -> Return Report Card -> Human -->

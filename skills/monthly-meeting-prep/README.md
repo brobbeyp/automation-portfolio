@@ -1,11 +1,14 @@
 # Monthly Client Meeting Prep
 
-A read-only support utility skill that prepares a structured client meeting brief from Jira tickets, release records, and deployment channel updates.
+An AI assistant skill that prepares a client meeting brief from support tickets, release records, and maintenance updates. It makes no changes in Jira or Teams and writes only the brief.
 
-The skill gathers open tickets for a client, checks whether the primary client contact is waiting on a reply, reconciles installed TEST and PROD versions from maintenance logs and upgrade tickets, and produces a concise meeting document with priority discussion items and fixes awaiting production rollout.
+## What it does
+- **Finds what is waiting on us:** checks whether the main client contact is owed a reply, and tells a real request apart from a simple acknowledgment.
+- **Confirms what is installed:** works out the current Test and Production versions from maintenance posts and upgrade tickets. Anything it can't confirm is reported as unconfirmed.
+- **Builds the brief:** puts installed versions, priority issues, fixes waiting for Production, and tickets awaiting client acceptance in the same order every time.
 
-**What this demonstrates:** bounded read-only MCP orchestration across Jira and Teams, distinguishing real client requests from routine acknowledgments, reconciling installed software versions against fixed versions, and structured document generation with strict formatting guardrails.
+**What this demonstrates:** combining several sources without changing them, comparing installed versions with fixed versions, and producing a consistent document that is honest about gaps.
 
-**What's been changed:** this is a redacted copy of a skill I use at work. Organization, client and product names, account IDs and internal links have been replaced with placeholders. The steps and document layout are still shown.
+*Note: This is a redacted copy of a skill I use at work. Organization, client, and product names, account IDs, and internal links have been replaced with placeholders. The steps and document layout are still shown.*
 
-[Read the skill](SKILL.md)
+[Read the full skill](SKILL.md) · [See how I use it](../../case-studies/support-workflow.md#monthly-client-meeting-prep)

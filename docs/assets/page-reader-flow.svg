@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="How Page Reader works. An AI agent asks for one public web page. Page Reader checks the address, follows the site&#x27;s rules, fetches within limits, and removes hidden text. If a check fails, the agent gets a refusal with a reason. Otherwise it gets the page text, marked as data and not instructions.">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+      .heading { font-size: 17px; font-weight: 600; fill: #F0F4F8; }
+      .subhead { font-size: 12.5px; font-weight: 400; fill: #8B9BB2; }
+      .title { font-size: 15px; font-weight: 600; fill: #F0F4F8; }
+      .body { font-size: 12.5px; font-weight: 400; fill: #A8B5C8; }
+      .region-label { font-size: 11.5px; font-weight: 600; fill: #8B9BB2; letter-spacing: 0.04em; }
+      .edge-label { font-size: 12px; font-weight: 500; fill: #9FB0C7; }
+      .legend { font-size: 12px; font-weight: 500; fill: #A8B5C8; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4B8BF5" />
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D99B38" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2FB686" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="479" rx="16" fill="#0D1117" stroke="#243041" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="28" y="38" class="sans heading">How Page Reader Fetches a Page</text>
+  <text x="28" y="58" class="sans subhead">Read-only access to one public page at a time · Safeguards lower the risk but do not remove it</text>
+
+  <!-- AI Agent -->
+  <rect x="28" y="112" width="204" height="142" rx="12" fill="#121C2E" stroke="#356AC3" stroke-width="1.5" />
+  <text x="46" y="139" class="sans title">AI Agent</text>
+  <text x="46" y="157" class="sans subhead" style="fill:#93C5FD">Asks for one web page</text>
+  <line x1="46" y1="170" x2="214" y2="170" stroke="#223A63" stroke-width="1" />
+  <text x="46" y="192" class="sans body">Sends a public address.</text>
+  <text x="46" y="212" class="sans body">Gets back text it can</text>
+  <text x="46" y="232" class="sans body">read, or a clear refusal.</text>
+
+  <!-- PAGE READER (READ-ONLY) -->
+  <rect x="284" y="84" width="392" height="368" rx="14" fill="#111720" stroke="#263346" stroke-width="1" stroke-dasharray="5 5" />
+  <text x="302" y="107" class="sans region-label">PAGE READER (READ-ONLY)</text>
+
+  <!-- 1. Check the address -->
+  <rect x="300" y="120" width="360" height="68" rx="12" fill="#161E2B" stroke="#334155" stroke-width="1.5" />
+  <text x="318" y="147" class="sans title">1. Check the address</text>
+  <line x1="318" y1="156" x2="642" y2="156" stroke="#263346" stroke-width="1" />
+  <text x="318" y="178" class="sans body">Refuses private and internal network addresses</text>
+
+  <!-- 2. Follow the site's rules -->
+  <rect x="300" y="202" width="360" height="68" rx="12" fill="#161E2B" stroke="#334155" stroke-width="1.5" />
+  <text x="318" y="229" class="sans title">2. Follow the site&#x27;s rules</text>
+  <line x1="318" y1="238" x2="642" y2="238" stroke="#263346" stroke-width="1" />
+  <text x="318" y="260" class="sans body">Checks robots.txt, the site&#x27;s rules for automated tools</text>
+
+  <!-- 3. Fetch within limits -->
+  <rect x="300" y="284" width="360" height="68" rx="12" fill="#161E2B" stroke="#334155" stroke-width="1.5" />
+  <text x="318" y="311" class="sans title">3. Fetch within limits</text>
+  <line x1="318" y1="320" x2="642" y2="320" stroke="#263346" stroke-width="1" />
+  <text x="318" y="342" class="sans body">Stops at 20 seconds, 5 MB, or 5 redirects</text>
+
+  <!-- 4. Remove hidden text -->
+  <rect x="300" y="366" width="360" height="68" rx="12" fill="#161E2B" stroke="#334155" stroke-width="1.5" />
+  <text x="318" y="393" class="sans title">4. Remove hidden text</text>
+  <line x1="318" y1="402" x2="642" y2="402" stroke="#263346" stroke-width="1" />
+  <text x="318" y="424" class="sans body">Strips text the page&#x27;s own code hides from readers</text>
+
+  <!-- Refused -->
+  <rect x="724" y="112" width="208" height="142" rx="12" fill="#211A11" stroke="#9A6B2F" stroke-width="1.5" />
+  <text x="742" y="139" class="sans title">Refused</text>
+  <text x="742" y="157" class="sans subhead" style="fill:#FCD34D">With a reason</text>
+  <line x1="742" y1="170" x2="914" y2="170" stroke="#4A3519" stroke-width="1" />
+  <text x="742" y="192" class="sans body">Says why it stopped.</text>
+  <text x="742" y="212" class="sans body">Never tries to work</text>
+  <text x="742" y="232" class="sans body">around a refusal.</text>
+
+  <!-- Page Text -->
+  <rect x="724" y="310" width="208" height="142" rx="12" fill="#11211C" stroke="#257A5E" stroke-width="1.5" />
+  <text x="742" y="337" class="sans title">Page Text</text>
+  <text x="742" y="355" class="sans subhead" style="fill:#6EE7B7">Clean and readable</text>
+  <line x1="742" y1="368" x2="914" y2="368" stroke="#1E4B3C" stroke-width="1" />
+  <text x="742" y="390" class="sans body">Marked as data, not</text>
+  <text x="742" y="410" class="sans body">instructions. Warns about</text>
+  <text x="742" y="430" class="sans body">anything left out.</text>
+
+  <!-- Arrows -->
+  <path d="M 232 154 L 297 154" fill="none" stroke="#4B8BF5" stroke-width="1.5" marker-end="url(#arr-blue)" />
+  <path d="M 480 188 L 480 199" fill="none" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr-slate)" />
+  <path d="M 480 270 L 480 281" fill="none" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr-slate)" />
+  <path d="M 480 352 L 480 363" fill="none" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr-slate)" />
+  <path d="M 660 154 L 721 154" fill="none" stroke="#D99B38" stroke-width="1.5" marker-end="url(#arr-amber)" />
+  <path d="M 660 236 C 694 236, 690 183, 721 183" fill="none" stroke="#D99B38" stroke-width="1.5" marker-end="url(#arr-amber)" />
+  <path d="M 660 318 C 700 318, 684 212, 721 212" fill="none" stroke="#D99B38" stroke-width="1.5" marker-end="url(#arr-amber)" />
+  <path d="M 660 400 L 721 400" fill="none" stroke="#2FB686" stroke-width="1.5" marker-end="url(#arr-green)" />
+</svg>

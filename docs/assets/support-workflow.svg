@@ -22,7 +22,7 @@
 
   <!-- Header -->
   <text x="28" y="38" class="sans heading">AI-Assisted Tier 2 Support Workflows</text>
-  <text x="28" y="58" class="sans subhead">AI gathers evidence and prepares drafts · The analyst reviews, decides, and takes every action</text>
+  <text x="28" y="58" class="sans subhead">AI gathers evidence and prepares drafts · The analyst reviews, decides, and makes every ticket change</text>
 
   <!-- Left Card: Sources -->
   <rect x="28" y="164" width="208" height="162" rx="12" fill="#161E2B" stroke="#334155" stroke-width="1.5" />
@@ -64,7 +64,7 @@
   <!-- Right Card: Analyst -->
   <rect x="724" y="164" width="208" height="162" rx="12" fill="#11211C" stroke="#257A5E" stroke-width="1.5" />
   <text x="742" y="192" class="sans title">Analyst</text>
-  <text x="742" y="210" class="sans subhead" fill="#6EE7B7">Human Control</text>
+  <text x="742" y="210" class="sans subhead" style="fill:#6EE7B7">Human Control</text>
   <line x1="742" y1="224" x2="914" y2="224" stroke="#1E4B3C" stroke-width="1" />
   <text x="742" y="248" class="sans body">Reviews evidence &amp; drafts</text>
   <text x="742" y="269" class="sans body">Decides status &amp; priority</text>

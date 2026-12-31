@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 416" width="960" height="416" role="img" aria-label="How Job Finder works. 1: It reads employers&#x27; own job feeds from Greenhouse, Ashby, Lever, and Workday. 2: It pulls out pay, location, and experience, keeping the text each came from. 3: It compares each job with my profile and records every reason. Each job is then sorted into Match, Review, or Rejected.">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+      .heading { font-size: 17px; font-weight: 600; fill: #F0F4F8; }
+      .subhead { font-size: 12.5px; font-weight: 400; fill: #8B9BB2; }
+      .title { font-size: 15px; font-weight: 600; fill: #F0F4F8; }
+      .body { font-size: 12.5px; font-weight: 400; fill: #A8B5C8; }
+      .region-label { font-size: 11.5px; font-weight: 600; fill: #8B9BB2; letter-spacing: 0.04em; }
+      .edge-label { font-size: 12px; font-weight: 500; fill: #9FB0C7; }
+      .legend { font-size: 12px; font-weight: 500; fill: #A8B5C8; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4B8BF5" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2FB686" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D99B38" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="415" rx="16" fill="#0D1117" stroke="#243041" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="28" y="38" class="sans heading">How Job Finder Sorts Openings</text>
+  <text x="28" y="58" class="sans subhead">Unclear jobs go to a person instead of being guessed at · It never applies, signs in, or sends personal data</text>
+
+  <!-- 1. Read job feeds -->
+  <rect x="28" y="168" width="196" height="144" rx="12" fill="#161E2B" stroke="#334155" stroke-width="1.5" />
+  <text x="46" y="195" class="sans title">1. Read job feeds</text>
+  <text x="46" y="213" class="sans subhead" style="fill:#8B9BB2">Employers&#x27; own listings</text>
+  <line x1="46" y1="226" x2="206" y2="226" stroke="#263346" stroke-width="1" />
+  <text x="46" y="248" class="sans body">Greenhouse, Ashby,</text>
+  <text x="46" y="268" class="sans body">Lever, and Workday.</text>
+  <text x="46" y="288" class="sans body">Failed sources are shown.</text>
+
+  <!-- 2. Pull out the facts -->
+  <rect x="256" y="168" width="196" height="144" rx="12" fill="#121C2E" stroke="#356AC3" stroke-width="1.5" />
+  <text x="274" y="195" class="sans title">2. Pull out the facts</text>
+  <text x="274" y="213" class="sans subhead" style="fill:#93C5FD">Pay, location, experience</text>
+  <line x1="274" y1="226" x2="434" y2="226" stroke="#223A63" stroke-width="1" />
+  <text x="274" y="248" class="sans body">Keeps the exact text</text>
+  <text x="274" y="268" class="sans body">each fact came from,</text>
+  <text x="274" y="288" class="sans body">as evidence.</text>
+
+  <!-- 3. Compare -->
+  <rect x="484" y="168" width="196" height="144" rx="12" fill="#121C2E" stroke="#356AC3" stroke-width="1.5" />
+  <text x="502" y="195" class="sans title">3. Compare</text>
+  <text x="502" y="213" class="sans subhead" style="fill:#93C5FD">Against my profile</text>
+  <line x1="502" y1="226" x2="662" y2="226" stroke="#223A63" stroke-width="1" />
+  <text x="502" y="248" class="sans body">Checks each fact against</text>
+  <text x="502" y="268" class="sans body">what I&#x27;m looking for and</text>
+  <text x="502" y="288" class="sans body">records every reason.</text>
+
+  <!-- Match -->
+  <rect x="732" y="88" width="200" height="94" rx="12" fill="#11211C" stroke="#257A5E" stroke-width="1.5" />
+  <text x="750" y="115" class="sans title">Match</text>
+  <line x1="750" y1="124" x2="914" y2="124" stroke="#1E4B3C" stroke-width="1" />
+  <text x="750" y="146" class="sans body">The stated facts fit</text>
+  <text x="750" y="166" class="sans body">my profile</text>
+
+  <!-- Review -->
+  <rect x="732" y="193" width="200" height="94" rx="12" fill="#211A11" stroke="#9A6B2F" stroke-width="1.5" />
+  <text x="750" y="220" class="sans title">Review</text>
+  <line x1="750" y1="229" x2="914" y2="229" stroke="#4A3519" stroke-width="1" />
+  <text x="750" y="251" class="sans body">Something is missing</text>
+  <text x="750" y="271" class="sans body">or unclear, so I check</text>
+
+  <!-- Rejected -->
+  <rect x="732" y="298" width="200" height="94" rx="12" fill="#161E2B" stroke="#334155" stroke-width="1.5" />
+  <text x="750" y="325" class="sans title">Rejected</text>
+  <line x1="750" y1="334" x2="914" y2="334" stroke="#263346" stroke-width="1" />
+  <text x="750" y="356" class="sans body">Clear evidence against it,</text>
+  <text x="750" y="376" class="sans body">quoted from the posting</text>
+
+  <!-- Arrows -->
+  <path d="M 224 240 L 253 240" fill="none" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr-slate)" />
+  <path d="M 452 240 L 481 240" fill="none" stroke="#4B8BF5" stroke-width="1.5" marker-end="url(#arr-blue)" />
+  <path d="M 680 228 C 708 228, 704 135, 729 135" fill="none" stroke="#2FB686" stroke-width="1.5" marker-end="url(#arr-green)" />
+  <path d="M 680 240 L 729 240" fill="none" stroke="#D99B38" stroke-width="1.5" marker-end="url(#arr-amber)" />
+  <path d="M 680 252 C 708 252, 704 345, 729 345" fill="none" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr-slate)" />
+</svg>

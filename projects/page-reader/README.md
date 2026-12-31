@@ -6,21 +6,17 @@ I wanted research help from more than one AI agent, but sites often blocked them
 
 **What this demonstrates:** giving agents a narrow, read-only tool with clear limits, treating web content as untrusted, and explaining what the safeguards do not cover. It uses only the Python standard library.
 
+## How it works
+
+![Diagram: an AI agent asks for a page. Page Reader checks the address, follows the site's rules, fetches within limits, and removes hidden text. The agent gets either a refusal with a reason or page text marked as data.](../../docs/assets/page-reader-flow.svg)
+
+The text comes back as Markdown. The tool also limits how often it makes requests, and there is one narrow exception to the robots.txt check, described in the [usage guide](USAGE.md#one-exception-to-robotstxt). It does not sign in, run scripts, fill in forms, or work around a site that refuses.
+
 ## How it was built
 
 I directed AI coding agents, which wrote the code. I had a second agent critique the design before anything was built, chose a small custom reader over the existing tool the lead agent recommended trying first, and approved the merge on the condition that it could be undone.
 
 One agent built it, a separate agent checked it, and another addressed the findings. The checker made a page that kept the tool busy for over four minutes despite a 20-second limit, and page layouts that let hidden text through. All 11 findings were addressed. An option to split long pages was added later; it is tested but was not separately checked.
-
-## Implementation overview
-
-1. Check the address, and refuse private or special network addresses.
-2. Follow the site's robots.txt rules, with one narrow exception described in the usage guide.
-3. Fetch the page within limits on time, size, redirects, and request rate.
-4. Remove text the page's own code hides, and convert the rest to Markdown.
-5. Return it marked as data, not instructions, with warnings about anything left out.
-
-It does not sign in, run scripts, fill in forms, or work around a site that refuses.
 
 ## Setup and checks
 

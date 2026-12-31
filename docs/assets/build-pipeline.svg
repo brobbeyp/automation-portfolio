@@ -42,11 +42,11 @@
   <!-- Step 1: Plan & Spec (Human Gate) -->
   <rect x="32" y="88" width="206" height="148" rx="12" fill="#11211C" stroke="#257A5E" stroke-width="1.5" />
   <text x="48" y="114" class="sans title">1. Plan &amp; Spec</text>
-  <text x="48" y="131" class="sans step-num" fill="#6EE7B7">Windows · Lead + Human</text>
+  <text x="48" y="131" class="sans step-num" style="fill:#6EE7B7">Windows · Lead + Human</text>
   <line x1="48" y1="143" x2="222" y2="143" stroke="#1E4B3C" stroke-width="1" />
   <text x="48" y="165" class="sans body">Agree on what to build, which</text>
   <text x="48" y="184" class="sans body">files can change, and tests.</text>
-  <text x="48" y="203" class="sans body" fill="#D1FAE5">I approve the plan first.</text>
+  <text x="48" y="203" class="sans body" style="fill:#D1FAE5">I approve the plan first.</text>
 
   <!-- Step 2: Isolated Copy (Offline / Container prep) -->
   <rect x="262" y="88" width="206" height="148" rx="12" fill="#161E2B" stroke="#334155" stroke-width="1.25" />
@@ -60,7 +60,7 @@
   <!-- Step 3: Build (Builder) -->
   <rect x="492" y="88" width="206" height="148" rx="12" fill="#121C2E" stroke="#356AC3" stroke-width="1.5" />
   <text x="508" y="114" class="sans title">3. Build</text>
-  <text x="508" y="131" class="sans step-num" fill="#93C5FD">Model A · Builder (Isolated)</text>
+  <text x="508" y="131" class="sans step-num" style="fill:#93C5FD">Model A · Builder (Isolated)</text>
   <line x1="508" y1="143" x2="682" y2="143" stroke="#223A63" stroke-width="1" />
   <text x="508" y="165" class="sans body">Writes the code and tests</text>
   <text x="508" y="184" class="sans body">inside the container.</text>
@@ -69,7 +69,7 @@
   <!-- Step 4: Adversarial Review (Read-only Reviewer) -->
   <rect x="722" y="88" width="206" height="148" rx="12" fill="#211A11" stroke="#9A6B2F" stroke-width="1.5" />
   <text x="738" y="114" class="sans title">4. Adversarial Review</text>
-  <text x="738" y="131" class="sans step-num" fill="#FCD34D">Model B · Read Only</text>
+  <text x="738" y="131" class="sans step-num" style="fill:#FCD34D">Model B · Read Only</text>
   <line x1="738" y1="143" x2="912" y2="143" stroke="#4A3519" stroke-width="1" />
   <text x="738" y="165" class="sans body">A different AI model challenges</text>
   <text x="738" y="184" class="sans body">the code for bugs &amp; edge cases.</text>
@@ -83,7 +83,7 @@
   <!-- Row 1 -> Row 2 connector (Step 4 -> Step 5, plus clean bypass to Step 6) -->
   <path d="M 825 236 L 825 256 Q 825 264 817 264 L 143 264 Q 135 264 135 272 L 135 293" fill="none" stroke="#D99B38" stroke-width="1.5" marker-end="url(#arr-amber)" />
   <rect x="488" y="252" width="176" height="22" rx="11" fill="#0D1117" stroke="#4A3519" stroke-width="1" />
-  <text x="576" y="267" text-anchor="middle" class="sans edge-label" fill="#FCD34D">If issues found → fix &amp; recheck</text>
+  <text x="576" y="267" text-anchor="middle" class="sans edge-label" style="fill:#FCD34D">If issues found → fix &amp; recheck</text>
 
   <!-- Optional bypass tick: No issues -> Step 6 -->
   <path d="M 365 264 L 365 293" fill="none" stroke="#64748B" stroke-width="1.25" stroke-dasharray="3 3" marker-end="url(#arr-slate)" />
@@ -94,7 +94,7 @@
   <!-- Step 5: Fix & Recheck (Builder) -->
   <rect x="32" y="296" width="206" height="148" rx="12" fill="#121C2E" stroke="#356AC3" stroke-width="1.5" />
   <text x="48" y="322" class="sans title">5. Fix &amp; Recheck</text>
-  <text x="48" y="339" class="sans step-num" fill="#93C5FD">Model A fixes · Model B rechecks</text>
+  <text x="48" y="339" class="sans step-num" style="fill:#93C5FD">Model A fixes · Model B rechecks</text>
   <line x1="48" y1="351" x2="222" y2="351" stroke="#223A63" stroke-width="1" />
   <text x="48" y="373" class="sans body">Builder fixes confirmed issues</text>
   <text x="48" y="392" class="sans body">and adds tests for them.</text>
@@ -121,10 +121,10 @@
   <!-- Step 8: Human Merge (Human Gate) -->
   <rect x="722" y="296" width="206" height="148" rx="12" fill="#11211C" stroke="#257A5E" stroke-width="1.5" />
   <text x="738" y="322" class="sans title">8. Human Merge</text>
-  <text x="738" y="339" class="sans step-num" fill="#6EE7B7">Windows · Final Decision</text>
+  <text x="738" y="339" class="sans step-num" style="fill:#6EE7B7">Windows · Final Decision</text>
   <line x1="738" y1="351" x2="912" y2="351" stroke="#1E4B3C" stroke-width="1" />
   <text x="738" y="373" class="sans body">I test the feature by hand.</text>
-  <text x="738" y="392" class="sans body" fill="#D1FAE5">I approve the merge to main,</text>
+  <text x="738" y="392" class="sans body" style="fill:#D1FAE5">I approve the merge to main,</text>
   <text x="738" y="411" class="sans body">then separately approve push.</text>
 
   <!-- Row 2 horizontal arrows -->

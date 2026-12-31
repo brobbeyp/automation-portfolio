@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-label="How Workspace Voice works, as a loop. 1: I speak, with the microphone on only between two clicks. 2: OpenAI turns the recording into text. 3: The text is typed into the coding agent I chose. 4: The agent asks a question or writes the plan. 5: ElevenLabs reads the reply aloud. 6: I answer or review the written plan, and approvals are never given by voice.">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+      .heading { font-size: 17px; font-weight: 600; fill: #F0F4F8; }
+      .subhead { font-size: 12.5px; font-weight: 400; fill: #8B9BB2; }
+      .title { font-size: 15px; font-weight: 600; fill: #F0F4F8; }
+      .body { font-size: 12.5px; font-weight: 400; fill: #A8B5C8; }
+      .region-label { font-size: 11.5px; font-weight: 600; fill: #8B9BB2; letter-spacing: 0.04em; }
+      .edge-label { font-size: 12px; font-weight: 500; fill: #9FB0C7; }
+      .legend { font-size: 12px; font-weight: 500; fill: #A8B5C8; }
+    </style>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D99B38" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4B8BF5" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2FB686" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="429" rx="16" fill="#0D1117" stroke="#243041" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="28" y="38" class="sans heading">Planning Software by Voice</text>
+  <text x="28" y="58" class="sans subhead">I talk, the agent answers out loud, and we repeat until the written plan is right</text>
+
+  <!-- Legend -->
+  <circle cx="664" cy="34" r="4.5" fill="#2FB686" />
+  <text x="675" y="38" class="sans legend">Me</text>
+  <circle cx="716" cy="34" r="4.5" fill="#4B8BF5" />
+  <text x="727" y="38" class="sans legend">On my computer</text>
+  <circle cx="842" cy="34" r="4.5" fill="#D99B38" />
+  <text x="853" y="38" class="sans legend">Cloud service</text>
+
+  <!-- 1. I speak -->
+  <rect x="28" y="88" width="268" height="142" rx="12" fill="#11211C" stroke="#257A5E" stroke-width="1.5" />
+  <text x="46" y="115" class="sans title">1. I speak</text>
+  <text x="46" y="133" class="sans subhead" style="fill:#6EE7B7">One click to start, one to send</text>
+  <line x1="46" y1="146" x2="278" y2="146" stroke="#1E4B3C" stroke-width="1" />
+  <text x="46" y="168" class="sans body">I describe what I want. The</text>
+  <text x="46" y="188" class="sans body">microphone is on only between</text>
+  <text x="46" y="208" class="sans body">those two clicks.</text>
+
+  <!-- 2. Speech becomes text -->
+  <rect x="346" y="88" width="268" height="142" rx="12" fill="#211A11" stroke="#9A6B2F" stroke-width="1.5" />
+  <text x="364" y="115" class="sans title">2. Speech becomes text</text>
+  <text x="364" y="133" class="sans subhead" style="fill:#FCD34D">OpenAI</text>
+  <line x1="364" y1="146" x2="596" y2="146" stroke="#4A3519" stroke-width="1" />
+  <text x="364" y="168" class="sans body">The recording is sent to OpenAI</text>
+  <text x="364" y="188" class="sans body">and comes back as text. The app</text>
+  <text x="364" y="208" class="sans body">never saves it to a file.</text>
+
+  <!-- 3. The agent gets my message -->
+  <rect x="664" y="88" width="268" height="142" rx="12" fill="#121C2E" stroke="#356AC3" stroke-width="1.5" />
+  <text x="682" y="115" class="sans title">3. The agent gets my message</text>
+  <text x="682" y="133" class="sans subhead" style="fill:#93C5FD">The coding agent I picked</text>
+  <line x1="682" y1="146" x2="914" y2="146" stroke="#223A63" stroke-width="1" />
+  <text x="682" y="168" class="sans body">Workspace Voice types my words</text>
+  <text x="682" y="188" class="sans body">in for me. It won&#x27;t type while the</text>
+  <text x="682" y="208" class="sans body">agent is waiting for permission.</text>
+
+  <!-- 4. The agent replies -->
+  <rect x="664" y="260" width="268" height="142" rx="12" fill="#121C2E" stroke="#356AC3" stroke-width="1.5" />
+  <text x="682" y="287" class="sans title">4. The agent replies</text>
+  <text x="682" y="305" class="sans subhead" style="fill:#93C5FD">In writing, in its own pane</text>
+  <line x1="682" y1="318" x2="914" y2="318" stroke="#223A63" stroke-width="1" />
+  <text x="682" y="340" class="sans body">It asks a question or writes the</text>
+  <text x="682" y="360" class="sans body">plan. Its reply is passed back to</text>
+  <text x="682" y="380" class="sans body">Workspace Voice.</text>
+
+  <!-- 5. Text becomes speech -->
+  <rect x="346" y="260" width="268" height="142" rx="12" fill="#211A11" stroke="#9A6B2F" stroke-width="1.5" />
+  <text x="364" y="287" class="sans title">5. Text becomes speech</text>
+  <text x="364" y="305" class="sans subhead" style="fill:#FCD34D">ElevenLabs, in a voice I chose</text>
+  <line x1="364" y1="318" x2="596" y2="318" stroke="#4A3519" stroke-width="1" />
+  <text x="364" y="340" class="sans body">The reply is read aloud. Code,</text>
+  <text x="364" y="360" class="sans body">tables, and links are skipped so</text>
+  <text x="364" y="380" class="sans body">it stays easy to follow.</text>
+
+  <!-- 6. I decide -->
+  <rect x="28" y="260" width="268" height="142" rx="12" fill="#11211C" stroke="#257A5E" stroke-width="1.5" />
+  <text x="46" y="287" class="sans title">6. I decide</text>
+  <text x="46" y="305" class="sans subhead" style="fill:#6EE7B7">Human control</text>
+  <line x1="46" y1="318" x2="278" y2="318" stroke="#1E4B3C" stroke-width="1" />
+  <text x="46" y="340" class="sans body">I answer out loud or review the</text>
+  <text x="46" y="360" class="sans body">written plan. Approvals are never</text>
+  <text x="46" y="380" class="sans body">given by voice.</text>
+
+  <!-- Loop -->
+  <path d="M 296 159 L 343 159" fill="none" stroke="#D99B38" stroke-width="1.5" marker-end="url(#arr-amber)" />
+  <path d="M 614 159 L 661 159" fill="none" stroke="#4B8BF5" stroke-width="1.5" marker-end="url(#arr-blue)" />
+  <path d="M 798 230 L 798 257" fill="none" stroke="#4B8BF5" stroke-width="1.5" marker-end="url(#arr-blue)" />
+  <path d="M 664 331 L 617 331" fill="none" stroke="#D99B38" stroke-width="1.5" marker-end="url(#arr-amber)" />
+  <path d="M 346 331 L 299 331" fill="none" stroke="#2FB686" stroke-width="1.5" marker-end="url(#arr-green)" />
+  <path d="M 162 260 L 162 233" fill="none" stroke="#2FB686" stroke-width="1.5" marker-end="url(#arr-green)" />
+</svg>
