@@ -37,7 +37,7 @@ For how I use these workflows day to day, see the **[Support Workflow Case Study
 ### How I Use Agentic Coding (`/build` Workflow)
 **Multi-Agent Orchestration · Docker Sandboxing · Cross-Model Review · Offline Test Gates**
 
-How I run AI coding agents safely. I approve the plan, one model builds in an isolated container, a different model reviews the code without being able to edit it, and the tests run with no internet access before I approve a merge.
+How I run AI coding agents safely. I approve the plan first, one model builds in an isolated container, automated tests run offline with no network access before review, and a different model audits both the code and tests read-only before I approve a merge.
 
 [Read the overview and see the diagrams →](case-studies/agentic-build-workflow.md)
 

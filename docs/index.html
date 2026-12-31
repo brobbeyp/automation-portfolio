@@ -133,7 +133,7 @@
             <a class="btn btn-secondary" href="https://github.com/brobbeyp/automation-portfolio/blob/main/case-studies/agentic-build-workflow.md" target="_blank" rel="noopener noreferrer">Read Full Overview</a>
           </div>
           <p class="prose">
-            Rather than letting one AI write code and approve its own work on my machine, I run non-trivial builds inside isolated containers: I approve the plan first, Model A builds in isolation, Model B challenges the code read-only, and automated tests run offline with no network access before I approve any merge.
+            Rather than letting one AI write code and approve its own work on my machine, I run non-trivial builds inside isolated containers: I approve the plan first (with an extra pre-build spec review for risky work), Model A builds in isolation, automated tests run offline with no network access before review, and Model B audits both the code and tests read-only before I approve any merge.
           </p>
           <div class="diagram-stack">
             <figure class="diagram-figure">
@@ -151,7 +151,7 @@
                 <a href="assets/build-pipeline.svg" target="_blank" rel="noopener noreferrer" aria-label="Open full size: build pipeline diagram">Open full size</a>
               </figcaption>
               <div class="diagram-scroll">
-                <img src="assets/build-pipeline.svg" alt="Diagram of Sandboxed /build Pipeline showing all 8 stages from Plan and Spec through Isolated Copy, Build, Adversarial Review, Fix and Recheck, Offline Test Gate, Inspect and Export, and Human Merge." width="960" height="476" loading="lazy">
+                <img src="assets/build-pipeline.svg" alt="Diagram of Sandboxed /build Pipeline showing all 8 stages from Plan and Spec through Isolated Copy, Build, Offline Test Gate, Adversarial Review, Fix and Recheck, Inspect and Export, and Human Merge." width="960" height="492" loading="lazy">
               </div>
             </figure>
           </div>

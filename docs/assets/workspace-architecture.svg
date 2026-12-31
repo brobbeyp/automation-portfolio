@@ -65,8 +65,8 @@
   <text x="802" y="194" class="sans subhead" style="fill:#93C5FD">Isolated Docker Containers</text>
   <line x1="802" y1="208" x2="974" y2="208" stroke="#223A63" stroke-width="1" />
   <text x="802" y="231" class="sans body">Builds code in isolation</text>
-  <text x="802" y="252" class="sans body">Adversarial review (Model B)</text>
-  <text x="802" y="273" class="sans body">Offline tests and safe export</text>
+  <text x="802" y="252" class="sans body">Offline tests before review</text>
+  <text x="802" y="273" class="sans body">Read-only review &amp; export</text>
 
   <!-- Arrows -->
   <!-- Human -> Herdr & Workspace Voice -->
