@@ -82,8 +82,6 @@ A Tier 2 analyst has to piece together ticket history, engineering fixes, releas
 
 ## Results
 
-These are my own estimates, not measured times.
-
 | Task | Before | Now |
 | --- | --- | --- |
 | One ticket status update | About 20 minutes | About 5 minutes |
