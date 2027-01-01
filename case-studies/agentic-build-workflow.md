@@ -35,6 +35,8 @@ For non-trivial features and fixes, I run `/build` through a local orchestrator 
 - **Right-sized effort by risk:** Small edits skip the full pipeline. Standard features use balanced effort and bring minor notes straight to me instead of running extra fix rounds. High-risk work—like security, concurrency, or multi-file changes—adds an independent plan review before any code is written and uses deeper review throughout.
 - **Nothing runs on my machine without approval:** Agent-written code is never run on Windows or merged into `main` until the review and offline tests pass on the exact commit and I explicitly approve it.
 
+The actual rules, skills, and scripts my agents follow are published in this repo at [`projects/agent-system/`](../projects/agent-system/README.md), with personal details removed.
+
 ---
 
 ## 3. What This Process Has Caught in Practice
