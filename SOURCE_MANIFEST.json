@@ -172,7 +172,7 @@
   {
     "path": "projects/agent-system/skills/build/SKILL.md",
     "sha256": "c3ee56c05cbc85fea104f003ec49b3895e6068eae812f871cb1f61b7ea674f17",
-    "treatment": "scrubbed copy: personal install paths generalized"
+    "treatment": "scrubbed copy: personal paths generalized (install location, temp-folder example)"
   },
   {
     "path": "projects/agent-system/skills/orchestrate/SKILL.md",
@@ -211,8 +211,8 @@
   },
   {
     "path": "projects/agent-system/Agents/Scripts/test_orchestrator_preflight.py",
-    "sha256": "0850c1653cf91fdfc0480f28d9a2810a69a1eacbbe2117ea1fce91a1202674c3",
-    "treatment": "unchanged source copy"
+    "sha256": "0986735360e6c26a8233bac9b4d8a907a41b5a7d74a4d4310b1b3ffff77067d2",
+    "treatment": "scrubbed copy: personal fixture strings generalized (paycheck reminder, trip, medical appointment, savings goal, event note)"
   },
   {
     "path": "projects/agent-system/Agents/Scripts/vault-lint.py",
@@ -242,6 +242,6 @@
   {
     "path": "projects/agent-system/Agents/Scripts/run-orchestrator.ps1",
     "sha256": "360d3d5f7a7617108c1f0888ea1b066844d496a0d506582c78b28fe889587b9c",
-    "treatment": "scrubbed copy: personal install paths generalized"
+    "treatment": "scrubbed copy: workspace and install paths generalized"
   }
 ]

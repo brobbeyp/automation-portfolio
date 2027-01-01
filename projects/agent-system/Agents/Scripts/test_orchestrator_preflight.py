@@ -45,9 +45,9 @@ Updated December 27, 2026.
 
 ## Personal and health actions
 
-- [ ] By Wednesday, December 30, 2026, after my paycheck — Update balances in [[Finances]]. Remind me in the daily briefing on December 30, and keep reminding me until this is checked off (asked December 25).
-- [ ] Friday, January 1, 2027 — Going to NYC for New Year's.
-- [ ] Doctor follow-up appointment on January 22, 2027.
+- [ ] By Wednesday, December 30, 2026 — Update balances in [[Finances]]. Remind me in the daily briefing on December 30, and keep reminding me until this is checked off (asked December 25).
+- [ ] Friday, January 1, 2027 — Weekend trip.
+- [ ] Annual checkup on January 22, 2027.
 """,
         )
         write_note(
@@ -66,7 +66,7 @@ updated: 2026-12-27
 
 ## Financial direction
 
-- Reach the $1,000 savings checkpoint by December 31, 2026.
+- Reach the quarterly savings checkpoint by December 31, 2026.
 """,
         )
 
@@ -166,7 +166,7 @@ created: 2026-12-26
         # Future filename date with older created date -> NOT stale
         write_note(
             self.root,
-            "00 Inbox/AI event - 2027-01-26.md",
+            "00 Inbox/Conference - 2027-01-26.md",
             "---\ncreated: 2026-12-21\n---\n# Event\n",
         )
         st = MOD.check_staleness(self.root, date(2026, 12, 27))
