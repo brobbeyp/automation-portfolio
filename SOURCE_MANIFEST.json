@@ -163,5 +163,85 @@
     "path": "projects/ticket-review-workflow/source_honesty_prompt.txt",
     "sha256": "353527e707fa356965185a4858e06d70b706bd4b7c7bb01350ab7d541d8e5f8c",
     "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/AGENTS.md",
+    "sha256": "dcbe7196c6e21a904bad38140e968bd95a10e4c2c67433cc0c6fe3ff211d1e45",
+    "treatment": "scrubbed copy: client name removed from folder map, personal-folder reference generalized, one stale reference updated"
+  },
+  {
+    "path": "projects/agent-system/skills/build/SKILL.md",
+    "sha256": "c3ee56c05cbc85fea104f003ec49b3895e6068eae812f871cb1f61b7ea674f17",
+    "treatment": "scrubbed copy: personal install paths generalized"
+  },
+  {
+    "path": "projects/agent-system/skills/orchestrate/SKILL.md",
+    "sha256": "a2f531540cd7c9f3433c58bff5b932ddaed838858860b2b9f04d02fe7524c74b",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/skills/herdr/SKILL.md",
+    "sha256": "0a833a227d0dfd7179dd473c444dff25de9ac10f7fb8f194025344ca31a09bd3",
+    "treatment": "scrubbed copy: personal install paths generalized, one stale reference updated, generated-manual mention removed"
+  },
+  {
+    "path": "projects/agent-system/Agents/Rules/Orchestrator.md",
+    "sha256": "d89722ca67cb6ecdf832dc0032af3cca2386a35862c337b0ce16d35a7c4d909d",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/Agents/Rules/Git workflow.md",
+    "sha256": "783af992a817d7e5ca655197a6b139270dc1d639d42bc803c34abf396647da98",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/Agents/Scripts/sandbox.py",
+    "sha256": "ef92d612e7dd1b9f19e3ea0733b7f229750b32f5f06a6a1c87f02f8be2ce2d24",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/Agents/Scripts/test_sandbox.py",
+    "sha256": "31a0fce48204c5e0f91f5535c24be66a21fe8cef0d06ae44db980b13588c7fcc",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/Agents/Scripts/orchestrator-preflight.py",
+    "sha256": "290b41c6aeb3f1d96f85a83e426adde8f6f1d41d3790647ab6dbafd4cb04c11e",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/Agents/Scripts/test_orchestrator_preflight.py",
+    "sha256": "0850c1653cf91fdfc0480f28d9a2810a69a1eacbbe2117ea1fce91a1202674c3",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/Agents/Scripts/vault-lint.py",
+    "sha256": "476df477be8353d2455f035b8b66ee89716114b1071f4bc038c3119c6602b1f5",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/Agents/Scripts/test_vault_lint.py",
+    "sha256": "8f7781ef5468a6ab345a9f1363e655c6f8d9ffe1bfd174e5e5227c42de5bc860",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/Agents/Scripts/workspace-status.py",
+    "sha256": "f9224be12d9a4362018029186265d3c15d381c3ce4e2eceeb2cfde440a84a9f6",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/Agents/Scripts/test_workspace_status.py",
+    "sha256": "57e0733be723cfc34c23cde91433e3c4dd6b86021ef25a4707c81bffebc3f569",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/Agents/Scripts/rules-alarm.py",
+    "sha256": "4eb7862f4e5fe510e7f9a653d3e6f6a18a1a8e4a94bc9f6be530784f982e476a",
+    "treatment": "unchanged source copy"
+  },
+  {
+    "path": "projects/agent-system/Agents/Scripts/run-orchestrator.ps1",
+    "sha256": "360d3d5f7a7617108c1f0888ea1b066844d496a0d506582c78b28fe889587b9c",
+    "treatment": "scrubbed copy: personal install paths generalized"
   }
 ]
