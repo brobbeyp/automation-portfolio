@@ -25,7 +25,7 @@ Then I began running several coding agents at once in Herdr, a desktop app that 
 - **Talk to an agent.** Click the microphone on an agent's pane, speak, and click Send. Your words are typed into that agent.
 - **Hear replies.** The agent's answer is read aloud in the ElevenLabs voice you choose, skipping code, tables and links.
 - **Switch agents.** One agent is active at a time. Click another agent's speaker button to switch—if a live call is running, it stops automatically, and a separate End call button stays beside the speaker icon while a call is active.
-- **Just chat.** Have a live voice conversation with an assistant, interrupt it, and replay answers. It remembers short facts between calls, in a text file you can edit.
+- **Just chat.** Have a live voice conversation with an assistant, interrupt it, and replay answers. You can talk for up to five minutes at a time. It remembers short facts between calls, in a text file you can edit.
 
 It works with Claude Code, Antigravity CLI, Codex CLI and Gemini CLI.
 
@@ -37,7 +37,10 @@ The diagram shows talking to a coding agent. Live chat works differently: it use
 
 | Part | Files |
 |---|---|
-| Live calls, speech and audio | `voice.py` |
+| Live calls, turns and replies | `voice.py` |
+| Microphone and speakers | `audio.py` |
+| ElevenLabs speech | `speech.py` |
+| Shared web helpers | `net.py` |
 | Talking to an agent | `talk.py` |
 | Hearing an agent | `agent_voice.py`, `herdr/speak.ps1` |
 | Memory between calls | `memory.py` |
@@ -82,7 +85,7 @@ py -m venv "$env:LOCALAPPDATA\WorkspaceVoice\venv"
 
 `requirements.txt` pins exact versions with file hashes, so pip refuses a file that has been altered.
 
-Then double-click **Open Workspace Voice.cmd**. The first time, it asks for your keys, a voice, a microphone and speakers.
+Then double-click **Open Workspace Voice.cmd**. The first time, it asks for your keys, a voice, a microphone and speakers. To try changes without touching your everyday settings, memories or log, open **Open Workspace Voice Lab.cmd** instead—it runs as a separate copy that can stay open beside the normal app.
 
 Voice chat works on its own. Talking to agents also needs Herdr and the pieces in [`herdr/`](herdr/README.md), which take some manual setup.
 
@@ -101,7 +104,7 @@ The tests use stand-ins for OpenAI and ElevenLabs, so they need no keys and cost
 
 - Windows only, and tested on one computer.
 - One agent at a time.
-- Unplugging and reconnecting a USB headset during a live call has only been tested in simulation.
+- Unplugging and reconnecting a microphone during a live call has only been tried once, with one microphone. Switching to a different one has only been tested in simulation.
 - The Herdr buttons have no automated tests of their own.
 
 ## License
