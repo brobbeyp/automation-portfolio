@@ -39,7 +39,7 @@ For how I use these workflows day to day, see the **[Support Workflow Case Study
 
 How I run AI coding agents safely. I approve the plan first, one model builds in an isolated container, automated tests run offline with no network access before review, and a different model audits both the code and tests read-only before I approve a merge.
 
-[Read the overview and see the diagrams →](case-studies/agentic-build-workflow.md)
+[Read the overview and see the diagrams →](case-studies/agentic-build-workflow.md) · [Explore the Agent System →](projects/agent-system/README.md)
 
 ## Python Tools
 
