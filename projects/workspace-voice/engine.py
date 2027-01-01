@@ -17,13 +17,14 @@ import urllib.error
 import urllib.request
 
 import agent_voice
+from audio import BLOCK, RATE, resolve_device
 from diagnostics import LOG, failure_details, log_exception
 from memory import MemoryStore
+from net import NoRedirects
 from settings import load_settings, save_settings
+from speech import SPEECH_MODEL, PreviewProblem, VoiceListError, list_voices, preview_sample
 from talk import GONE, SWITCHED, TURNED_OFF, Talk
-from voice import (BLOCK, RATE, SPEECH_MODEL, TOOLS_SKIPPED, ConversationDisconnected, NoRedirects, PreviewProblem,
-                   VoiceListError, VoiceSession, conversation_model, list_voices, preview_sample, resolve_device,
-                   session_error)
+from voice import TOOLS_SKIPPED, ConversationDisconnected, VoiceSession, conversation_model, session_error
 
 
 AGENT_POLL = 200  # Milliseconds between looks for a new agent reply
@@ -100,7 +101,7 @@ class Reading:
         for piece in agent_voice.speech_pieces(self.text):
             text.put_nowait(piece)
         text.put_nowait(None)
-        output = asyncio.create_task(self.session.monitor_output(sd, output_callback))
+        output = asyncio.create_task(self.session.speakers.monitor(sd, output_callback))
         speech = None
         finish = None
         try:

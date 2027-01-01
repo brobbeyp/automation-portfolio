@@ -18,8 +18,10 @@ from uuid import uuid4
 import wave
 
 import agent_voice
+from audio import BLOCK, RATE, device_label, resolve_device
 from diagnostics import LOG, failure_details, log_exception
-from voice import BLOCK, NOISE_CAPTIONS, RATE, bounded_read, device_label, open_without_redirects, resolve_device
+from net import bounded_read, open_without_redirects
+from voice import NOISE_CAPTIONS
 
 
 TRANSCRIPTION_URL = "https://api.openai.com/v1/audio/transcriptions"

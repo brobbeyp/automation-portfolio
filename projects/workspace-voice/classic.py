@@ -8,6 +8,7 @@ from tkinter import messagebox, ttk
 import agent_voice
 from diagnostics import LOG, LOG_PATH, log_exception
 from engine import AGENT_POLL, Engine
+from settings import NAME
 
 
 # Engine state that one variable or button shows, by its name in the window
@@ -36,7 +37,7 @@ class App:
         self.input = tk.StringVar()
         self.output = tk.StringVar()
         self.picker_voices = {}  # Dropdown label to voice ID, as last opened
-        root.title("Workspace Voice")
+        root.title(NAME)
         root.minsize(660, 430)  # "Mic disconnected · retrying" needs 655 at 100% scaling
         root.protocol("WM_DELETE_WINDOW", self.close)
         self.tabs = ttk.Notebook(root)

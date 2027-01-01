@@ -19,12 +19,13 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import settings
-import voice
+import speech
+from audio import RATE, device_label, resolve_device
 from classic import App
 from engine import Engine, label_voices
 from memory import MEMORY_TOOLS, MemoryStore
-from voice import (INSTRUCTIONS, RATE, SPEECH_MODEL, ConversationDisconnected, SpeechStreamError,
-                   VoiceListError, VoiceSession, conversation_model, device_label, list_voices, resolve_device)
+from speech import SPEECH_MODEL, SpeechStreamError, VoiceListError, list_voices
+from voice import INSTRUCTIONS, ConversationDisconnected, VoiceSession, conversation_model
 from websockets.asyncio.client import connect
 from websockets.asyncio.server import serve
 
@@ -81,7 +82,7 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
         first.active = False
         recovered = adapter.RawInputStream(None)
         with patch.object(adapter, "RawInputStream", side_effect=[first, recovered]) as open_stream:
-            with patch("voice.MIC_RETRY_SECONDS", 0):
+            with patch("audio.MIC_RETRY_SECONDS", 0):
                 task = asyncio.create_task(self.session.controls(AsyncMock(), adapter, None))
                 try:
                     await asyncio.sleep(0.05)
@@ -91,7 +92,7 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
                         ("device", ("input", "Windows default (Default mic)")), ("microphone", None),
                     ])
                     self.assertEqual(open_stream.call_count, 2)
-                    self.session.capture(b"\x00\x00")
+                    self.session.microphone.capture(b"\x00\x00")
                     self.assertEqual(self.events.get_nowait(), ("microphone", True))
                 finally:
                     self.stop.set()
@@ -145,11 +146,19 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
         task = asyncio.create_task(self.session.controls(send, fake_audio(), None))
         try:
             async with asyncio.timeout(1):
-                while self.session.playback.paused:
+                while not send.await_count:
                     await asyncio.sleep(0.01)
+            # The turn reached its limit and was committed, not deleted; it waits for its transcript
+            send.assert_awaited_once_with("input_audio_buffer.commit")
             self.assertFalse(self.session.listening)
+            self.assertIn("unfinished", self.session.pending_turns)
+            self.assertTrue(self.session.playback.paused)
+            # Once the committed turn resolves as noise, playback resumes from where it stopped
+            await self.session.resolve_turn("unfinished", "[noise]", send)
+            self.assertEqual([call.args[0] for call in send.await_args_list],
+                             ["input_audio_buffer.commit", "conversation.item.delete"])
+            self.assertFalse(self.session.playback.paused)
             self.assertEqual(self.session.playback.read(4), b"abcd")
-            send.assert_awaited_once_with("input_audio_buffer.clear")
         finally:
             self.stop.set()
             await task
@@ -172,8 +181,8 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
             return next(initial_streams, None) or reopen(**options)
 
         adapter.RawOutputStream = output
-        with patch("voice.MIC_RETRY_SECONDS", 0):
-            task = asyncio.create_task(self.session.monitor_output(adapter, lambda *args: None))
+        with patch("audio.MIC_RETRY_SECONDS", 0):
+            task = asyncio.create_task(self.session.speakers.monitor(adapter, lambda *args: None))
             try:
                 async with asyncio.timeout(1):
                     while self.events.qsize() < 4:
@@ -612,12 +621,12 @@ class VoiceListTests(unittest.TestCase):
             self.assertEqual(requests, [])
 
     def test_an_oversized_page_is_refused_without_reading_it_all(self):
-        page = io.BytesIO(b" " * (3 * voice.VOICE_PAGE_LIMIT))
+        page = io.BytesIO(b" " * (3 * speech.VOICE_PAGE_LIMIT))
         read = []
         page.close = lambda: read.append(page.tell())
         with self.assertRaisesRegex(VoiceListError, "could not read"):
             list_voices("fake-key", lambda request, timeout: page)
-        self.assertLessEqual(read[0], voice.VOICE_PAGE_LIMIT + 65536)
+        self.assertLessEqual(read[0], speech.VOICE_PAGE_LIMIT + 65536)
 
     def test_endless_paging_stops(self):
         endless = [{"voices": [], "has_more": True, "next_page_token": str(number)} for number in range(60)]

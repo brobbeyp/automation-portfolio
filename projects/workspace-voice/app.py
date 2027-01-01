@@ -7,7 +7,7 @@ from tkinter import messagebox
 import agent_voice
 import classic
 from diagnostics import LOG, configure_logging, install_hooks, log_exception
-from voice import device_label
+from audio import device_label
 import window
 
 

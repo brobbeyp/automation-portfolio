@@ -477,14 +477,14 @@ class SingleInstanceTests(AgentVoiceTest):
         window.assert_not_called()
 
     def test_runtime_matches_the_launcher(self):
-        with patch("agent_voice.APP_DATA", self.local), self.assertRaises(FileNotFoundError):
+        with patch("agent_voice.VENV", self.local / "venv"), self.assertRaises(FileNotFoundError):
             agent_voice.app_command()
         self.assertIn(r"%LOCALAPPDATA%\WorkspaceVoice\venv\Scripts\pythonw.exe",
                       (HERE / "Open Workspace Voice.cmd").read_text(encoding="utf-8"))
         python = self.local / "venv/Scripts/pythonw.exe"
         python.parent.mkdir(parents=True)
         python.touch()
-        with patch("agent_voice.APP_DATA", self.local):
+        with patch("agent_voice.VENV", self.local / "venv"):
             self.assertEqual(agent_voice.app_command()[0][0], str(python))
 
     def test_app_survives_the_end_of_the_program_that_started_it(self):
@@ -1098,7 +1098,7 @@ class PrivacyTests(unittest.IsolatedAsyncioTestCase):
         session = engine_module.VoiceSession({}, queue.SimpleQueue(), threading.Event(), queue.SimpleQueue(),
                                              lambda: "one")
         with self.assertLogs("workspace_voice") as log, self.assertRaises(RuntimeError):
-            await session.receive_speech(server(), 0, None, "one")
+            await session.speech.receive_speech(server(), 0, None, "one")
         self.assertIn("bad_input, error code 1008", " ".join(log.output))
         self.assertNotIn("Private", " ".join(log.output))
 

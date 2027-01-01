@@ -19,7 +19,7 @@ import winreg
 import agent_voice
 from diagnostics import LOG, LOG_PATH, log_exception
 from engine import AGENT_POLL, CLOSE_TIMEOUT, DOUBLE_CLICK, KEYS, PREVIEW_LIMIT, Engine
-from settings import APP_DATA
+from settings import APP_DATA, NAME
 
 
 PAGE = Path(__file__).resolve().parent / "web" / "index.html"
@@ -590,7 +590,7 @@ def run(devices, host_apis, default_devices, logging_available):
     try:
         import webview
 
-        view = webview.create_window("Workspace Voice", PAGE.as_uri(), js_api=host.api, width=900, height=700,
+        view = webview.create_window(NAME, PAGE.as_uri(), js_api=host.api, width=900, height=700,
                                      min_size=(420, 560), background_color=BACKGROUND, text_select=True)
         view.events.closing += host.on_closing
         host.start(view.destroy)

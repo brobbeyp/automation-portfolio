@@ -8,7 +8,11 @@ from pathlib import Path
 from uuid import uuid4
 
 
-APP_DATA = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "WorkspaceVoice"
+LAB = bool(os.environ.get("WORKSPACE_VOICE_LAB"))  # A separate copy for experiments, with its own data
+NAME = "Workspace Voice Lab" if LAB else "Workspace Voice"  # The window's title
+LOCAL = Path(os.environ.get("LOCALAPPDATA", Path.home()))
+APP_DATA = LOCAL / ("WorkspaceVoice-Lab" if LAB else "WorkspaceVoice")
+VENV = LOCAL / "WorkspaceVoice" / "venv"  # Both copies run on the same installed Python
 SETTINGS = APP_DATA / "settings.dat"
 
 

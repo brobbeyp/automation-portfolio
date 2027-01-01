@@ -35,6 +35,10 @@ The window shows what the app is doing, one main button (**Start call**, **End c
 
 The window is drawn with the files in `web/` in Windows' WebView2, and nothing is served or loaded from the internet by it. If pywebview or WebView2 is missing, or with `python app.py --classic`, the older tkinter window opens instead. It is a fallback and gets no new features.
 
+### Live calls
+
+You can talk for up to five minutes at a time; the call waits for what you said instead of dropping it.
+
 ### Memory between calls
 The assistant keeps short, dated facts between calls: lasting goals, preferences, decisions, people and projects it hears about, plus anything you ask it to remember. Say "forget that" or "that's changed" to update them. A notice under **Details** shows what was saved, updated or forgotten; warnings and failures also show outside it.
 
@@ -88,6 +92,10 @@ The hook passes replies to the app through `%LOCALAPPDATA%\WorkspaceVoice\agent-
 ### Encrypted Settings File
 Settings, including saved keys, are stored encrypted for your Windows account in:
 `%LOCALAPPDATA%\WorkspaceVoice\settings.dat`
+
+### The lab copy
+
+Double-click **Open Workspace Voice Lab.cmd** to open a second copy for experiments. It is titled Workspace Voice Lab, and both copies can be open at the same time. The lab has its own settings, memories, log and window choice in `%LOCALAPPDATA%\WorkspaceVoice-Lab`, and starts empty: enter the keys there again. It never reads or copies the normal app's files. Herdr's buttons and agent replies always go to the normal app.
 
 ## Troubleshooting
 

@@ -18,13 +18,13 @@ import textwrap
 import time
 from uuid import uuid4
 
-from settings import APP_DATA
+from settings import APP_DATA, LAB, NAME, VENV
 
 
 FOLDER = APP_DATA / "agent-voice"
 APP = Path(__file__).resolve().with_name("app.py")
 KEEP_AGENT = "--keep-agent"  # Tells the app that it was opened for the agent in agent.json
-MUTEX = os.getenv("WORKSPACE_VOICE_MUTEX", r"Local\WorkspaceVoice")  # speak.ps1 looks for the same name
+MUTEX = os.getenv("WORKSPACE_VOICE_MUTEX", r"Local\WorkspaceVoice-Lab" if LAB else r"Local\WorkspaceVoice")  # speak.ps1 looks for the same name (normal app only)
 TERMINAL = re.compile(r"t[0-9a-z]{1,15}")  # Terminals on other machines look like "vps/t7"
 LOCK_TIMEOUT = 5000  # Milliseconds
 SUPPORTED_AGENTS = frozenset({"claude-code", "antigravity", "codex", "gemini", "gemini-cli"})  # Names from hc ls
@@ -113,7 +113,7 @@ def close_app():
 
 def is_app_window(title, class_name):
     """Whether a window with these is the app's: the classic one is Tk's, the new one is WinForms'."""
-    return title == "Workspace Voice" and (class_name == "TkTopLevel" or class_name.startswith("WindowsForms10."))
+    return title == NAME and (class_name == "TkTopLevel" or class_name.startswith("WindowsForms10."))
 
 
 def find_window(user):
@@ -328,7 +328,7 @@ def publish_controls(controls):
 
 def app_command():
     """Return the command and environment that open the app, with the same Python as its launcher."""
-    python = APP_DATA / "venv/Scripts/pythonw.exe"
+    python = VENV / "Scripts/pythonw.exe"
     if not python.is_file():
         raise FileNotFoundError("Workspace Voice is not set up yet. See Setup in README.md.")
     return [str(python), "-B", str(APP), KEEP_AGENT], dict(os.environ)

@@ -30,7 +30,9 @@ import engine
 from engine import Engine
 import memory
 from memory import MemoryStore, describe_memory, run_memory_tool
+import net
 import settings
+import speech
 import voice
 from voice import VoiceSession
 
@@ -96,7 +98,7 @@ class EngineTest(unittest.TestCase):
             patch("engine.save_settings", lambda values: settings.save_settings(values, self.path)),
             patch("engine.MemoryStore", lambda: MemoryStore(self.local / "memories.md")),
             patch("engine.OPENAI_MODELS_URL", f"{self.service.url}/v1/models"),
-            patch("voice.VOICES_URL", f"{self.service.url}/voices"),
+            patch("speech.VOICES_URL", f"{self.service.url}/voices"),
             patch("agent_voice.FOLDER", self.local / "agent-voice"),
             patch("agent_voice.list_terminals", side_effect=OSError),
             patch.dict(os.environ, {"NO_PROXY": "127.0.0.1", "no_proxy": "127.0.0.1"}),
@@ -448,7 +450,7 @@ class KeyCheckTests(EngineTest):
             port = unused.getsockname()[1]
         app = self.engine()
         with (patch("engine.OPENAI_MODELS_URL", f"http://127.0.0.1:{port}/"),
-              patch("voice.VOICES_URL", f"http://127.0.0.1:{port}/")):
+              patch("speech.VOICES_URL", f"http://127.0.0.1:{port}/")):
             openai, eleven = self.check(app)
         self.assertEqual(openai, "OpenAI: Could not be reached. Check the network and try again.")
         self.assertRegex(eleven, "Could not reach ElevenLabs|too long")
@@ -811,14 +813,14 @@ class PreviewRequestTests(EngineTest):
         return open_url
 
     def problem(self, **options):
-        with self.assertRaises(voice.PreviewProblem) as raised:
-            voice.preview_sample("typed-secret", "one", open_url=self.opener(**options))
+        with self.assertRaises(speech.PreviewProblem) as raised:
+            speech.preview_sample("typed-secret", "one", open_url=self.opener(**options))
         self.assertNotIn("typed-secret", str(raised.exception))
         return str(raised.exception)
 
     def test_the_key_goes_to_elevenlabs_only_as_an_unredirected_header(self):
-        with patch("voice.VOICE_URL", "https://api.elevenlabs.io/v1/voices"):
-            sample = voice.preview_sample("typed-secret", "a/b?c #", open_url=self.opener())
+        with patch("speech.VOICE_URL", "https://api.elevenlabs.io/v1/voices"):
+            sample = speech.preview_sample("typed-secret", "a/b?c #", open_url=self.opener())
         self.assertEqual(sample, b"mp3-bytes")
         (details, timeout), (download, _) = self.requests
         self.assertEqual(details.full_url, "https://api.elevenlabs.io/v1/voices/a%2Fb%3Fc%20%23")
@@ -832,8 +834,8 @@ class PreviewRequestTests(EngineTest):
         self.assertIn("no sample", self.problem(details=b'{"preview_url": null}'))
         for details in (b"not json", b"[]", b'{"preview_url": 7}'):
             self.assertIn("could not be read", self.problem(details=details))
-        self.assertIn("too large", self.problem(details=b" " * (voice.VOICE_DETAILS_LIMIT + 1)))
-        self.assertIn("too large", self.problem(sample=b"x" * (voice.SAMPLE_LIMIT + 1)))
+        self.assertIn("too large", self.problem(details=b" " * (speech.VOICE_DETAILS_LIMIT + 1)))
+        self.assertIn("too large", self.problem(sample=b"x" * (speech.SAMPLE_LIMIT + 1)))
         for error in (OSError(), TimeoutError(), http.client.IncompleteRead(b"")):
             self.assertIn("Check the network", self.problem(details=error))
             self.assertIn("Check the network", self.problem(sample=error))
@@ -850,25 +852,25 @@ class PreviewRequestTests(EngineTest):
             with self.subTest(address=address):
                 self.assertIn("could not be read", self.problem(details=json.dumps({"preview_url": address}).encode()))
                 self.assertEqual(len(self.requests), 1)
-        self.assertTrue(voice.sample_address_allowed("https://storage.googleapis.com:443/a.mp3?x=1"))
+        self.assertTrue(speech.sample_address_allowed("https://storage.googleapis.com:443/a.mp3?x=1"))
 
     def test_a_real_answer_is_read_up_to_its_limit(self):
-        opener = urllib.request.build_opener(voice.NoRedirects).open
+        opener = urllib.request.build_opener(net.NoRedirects).open
         request = urllib.request.Request(f"{self.service.url}/anything")
-        body = voice.read_limited(opener, request, 1000)
+        body = speech.read_limited(opener, request, 1000)
         self.assertTrue(body.startswith(b'{"data"'))
-        with self.assertRaises(voice.PreviewProblem):
-            voice.read_limited(opener, request, len(body) - 1)
+        with self.assertRaises(speech.PreviewProblem):
+            speech.read_limited(opener, request, len(body) - 1)
 
     def test_a_redirect_is_not_followed(self):
         elsewhere = serve(self)
         for status in (301, 302, 307, 308):
             self.service.answer = status, {"Location": f"{elsewhere.url}/taken"}
-            with patch("voice.VOICE_URL", f"{self.service.url}/v1/voices"):
-                with self.assertRaises(voice.PreviewProblem):
-                    voice.preview_sample("typed-secret", "one")
+            with patch("speech.VOICE_URL", f"{self.service.url}/v1/voices"):
+                with self.assertRaises(speech.PreviewProblem):
+                    speech.preview_sample("typed-secret", "one")
         self.assertEqual(elsewhere.requests, [])
-        self.assertIsNone(voice.NoRedirects().redirect_request(None, None, 302, "", {}, "https://elsewhere"))
+        self.assertIsNone(net.NoRedirects().redirect_request(None, None, 302, "", {}, "https://elsewhere"))
 
 
 class VoiceListRequestTests(EngineTest):
@@ -876,8 +878,8 @@ class VoiceListRequestTests(EngineTest):
         elsewhere = serve(self)
         for status in (301, 302, 303, 307, 308):
             self.service.answer = status, {"Location": f"{elsewhere.url}/taken"}
-            with self.subTest(status=status), self.assertRaisesRegex(voice.VoiceListError, f"HTTP {status}"):
-                voice.list_voices("typed-secret")
+            with self.subTest(status=status), self.assertRaisesRegex(speech.VoiceListError, f"HTTP {status}"):
+                speech.list_voices("typed-secret")
         self.assertEqual(elsewhere.requests, [])
         self.assertEqual(len(self.service.requests), 5)
 
@@ -1006,7 +1008,7 @@ class PreviewTests(EngineTest):
 
     def test_a_failed_request_shows_and_logs_nothing_from_it(self):
         app = self.app()
-        for failure, note in ((voice.PreviewProblem("No sample."), "No sample."),
+        for failure, note in ((speech.PreviewProblem("No sample."), "No sample."),
                               (RuntimeError("typed-secret"), "The sample could not be fetched.")):
             self.sample.side_effect = failure
             self.fetched(app)
