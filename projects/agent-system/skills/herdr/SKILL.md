@@ -1,6 +1,12 @@
 ---
 name: herdr
-description: Use hc (herdr-core) to start, direct, and collect results from helper agents and long-running programs in Herdr terminals. Use when Peter asks you to delegate work to other agents, run agents in parallel, check on or talk to a Herdr terminal, or run a slow command without blocking. Not for changing the Herdr window itself (layouts, keys, mods): for that, read ~/.config/herdr-app/AGENTS.md.
+description: >-
+  Use hc (herdr-core) to start, direct, and collect results from helper agents
+  and long-running programs in Herdr terminals. Use when Peter asks you to
+  delegate work to other agents, run agents in parallel, check on or talk to a
+  Herdr terminal, or run a slow command without blocking. Not for changing the
+  Herdr window itself (layouts, keys, mods): for that, read
+  ~/.config/herdr-app/AGENTS.md.
 ---
 
 # Directing agents with hc
